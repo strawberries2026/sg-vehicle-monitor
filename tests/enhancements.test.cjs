@@ -5,10 +5,13 @@ const path = require('node:path');
 const vm = require('node:vm');
 const read = name => fs.readFileSync(path.join(__dirname, '..', name), 'utf8');
 class Element {
- constructor(){this.value='';this.textContent='';this.children=[];this.events={};this.attrs={};this.hidden=false;this.disabled=false;this.checked=false;this.classList={toggle(){}};this.style={};}
+ constructor(){this.value='';this.textContent='';this.children=[];this.events={};this.attrs={};this.hidden=false;this.disabled=false;this.checked=false;this.classList={toggle(){}};this.style={};this.dataset={};}
  addEventListener(event, fn){(this.events[event] ||= []).push(fn);}
- async fire(event){for(const fn of this.events[event] || []) await fn({target:this});}
+ async fire(event){await this['on'+event]?.({target:this});for(const fn of this.events[event] || []) await fn({target:this});}
  append(...items){this.children.push(...items);}
+ before(){}
+ insertAdjacentElement(_, node){this.adjacent = node;}
+ dispatchEvent(event){return this.fire(event.type);}
  replaceChildren(...items){this.children=items;}
  setAttribute(key,value){this.attrs[key]=value;}
  getAttribute(key){return this.attrs[key] || null;}
@@ -22,7 +25,7 @@ function harness(storageFails=false){
  const window={addEventListener:(name,fn)=>{(winEvents[name] ||= []).push(fn);},dispatchEvent:event=>{for(const fn of winEvents[event.type] || [])fn(event);},open:()=>{throw Error('Unexpected external navigation');}};
  const context={document,window,localStorage:{getItem:key=>stored.get(key)||null,setItem:(key,value)=>{if(storageFails)throw Error('blocked');stored.set(key,value);}},console,Date,URL,Event,CustomEvent:class extends Event{constructor(name,options){super(name);this.detail=options.detail;}},setInterval(){},setTimeout,clearTimeout,AbortController,navigator:{},location:{href:'https://example.test/'},isSecureContext:true};
  vm.createContext(context);
- return {get,stored,context,window,run:name=>vm.runInContext(read(name),context)};
+ return {get,stored,context,window,events,run:name=>vm.runInContext(read(name),context)};
 }
 const flush=()=>new Promise(resolve=>setImmediate(resolve));
 test('destinations save, select, update, remove and cap at six without opening Maps',async()=>{
@@ -63,4 +66,136 @@ test('favourite cameras survive reload and combine with search filters',async()=
  h.get('camera-favourites-only').checked=true;await h.get('camera-favourites-only').fire('change');assert.equal(h.get('camera-grid').children.length,1);assert.match(h.get('camera-grid').children[0].children[1].textContent,/2701/);
  h.get('camera-search').value='does-not-exist';await h.get('camera-search').fire('input');assert.match(h.get('camera-grid').children[0].textContent,/No favourite cameras match/);
  const next=harness();for(const [key,value] of h.stored)next.stored.set(key,value);next.get('camera-area').value='all';next.context.L=h.context.L;next.context.fetch=h.context.fetch;next.run('app.js');await flush();assert.match(next.get('camera-grid').children[0].children[4].children[1].textContent,/Saved/);
+});
+
+function dashboardHarness(mapLoaded) {
+ const h = harness();
+ const {context, get, events} = h;
+ const navLinks = ['home-dashboard', 'map', 'cameras', 'hospitals', 'family-find-dashboard', 'account-panel']
+  .map(id => {
+   const link = new Element();
+   link.setAttribute('href', '#' + id);
+   link.removeAttribute = name => delete link.attrs[name];
+   return link;
+  });
+ const nav = {querySelectorAll: () => navLinks};
+ context.document.querySelector = () => nav;
+ context.requestAnimationFrame = fn => fn();
+ context.history = {replaceState: (_, __, hash) => { context.location.hash = hash; }};
+ context.location.reload = () => { context.reloaded = true; };
+ let refresh;
+ context.MutationObserver = class {
+  constructor(callback) { refresh = callback; }
+  observe() {}
+ };
+ get('map').classList.contains = () => mapLoaded;
+ for (const id of ['map-section', 'lost-phone-assistance', 'cameras']) {
+  const target = get(id);
+  target.hasAttribute = name => target.getAttribute(name) !== null;
+  target.scrollIntoView = () => { target.scrolled = true; };
+  target.focus = () => { target.focused = true; };
+  target.querySelector = () => null;
+ }
+ h.run('dashboard-ux.js');
+ function navigate(id, linkId) {
+  const link = new Element();
+  link.id = linkId;
+  link.setAttribute('href', '#' + id);
+  events.click({target: {closest: () => link}, preventDefault() {}});
+ }
+ return {...h, navLinks, navigate, refresh};
+}
+
+test('Home shows current and stale snapshot ages and reports mixed feed failures', () => {
+ const {get, refresh, stored} = dashboardHarness(true);
+ assert.equal(get('home-traffic').textContent, 'Checking…');
+ const incidents = get('incident-health').dataset;
+ const speeds = get('speed-health').dataset;
+ Object.assign(incidents, {state: 'current', updatedAt: String(Date.now() - 12.1 * 60_000)});
+ Object.assign(speeds, {state: 'current', updatedAt: String(Date.now() - 4 * 60_000)});
+ get('gps').textContent = 'Waiting for signal';
+ stored.set('sg-vehicle-favourite-cameras-v1', '["2701"]');
+ refresh();
+ assert.equal(get('home-traffic').textContent, 'Current snapshots');
+ assert.equal(get('home-traffic-age').textContent, 'Oldest snapshot: 12 min ago');
+ assert.equal(get('home-gps').textContent, 'Waiting for signal');
+ assert.equal(get('home-favourites').textContent, '1 saved');
+ incidents.state = 'stale';
+ refresh();
+ assert.equal(get('home-traffic').textContent, 'Delayed');
+ speeds.state = 'unavailable';
+ delete speeds.updatedAt;
+ refresh();
+ assert.equal(get('home-traffic').textContent, 'Feed unavailable');
+ assert.equal(get('home-traffic-age').textContent, 'Incidents and road speeds');
+});
+
+test('Map and lost phone links focus their destinations and select the right tab', () => {
+ const {get, navLinks, navigate, context} = dashboardHarness(true);
+ navigate('map');
+ assert.equal(context.location.hash, '#map');
+ assert.equal(get('map-section').scrolled, true);
+ assert.equal(get('map-section').focused, true);
+ assert.equal(navLinks[1].getAttribute('aria-current'), 'location');
+ navigate('lost-phone-assistance');
+ assert.equal(get('lost-phone-assistance').focused, true);
+ assert.equal(navLinks[4].getAttribute('aria-current'), 'location');
+ assert.equal(navLinks[1].getAttribute('aria-current'), null);
+
+ get('camera-search').value = 'previous filter';
+ get('camera-area').value = 'east';
+ navigate('cameras', 'home-favourites-link');
+ assert.equal(get('camera-favourites-only').checked, true);
+ assert.equal(get('camera-search').value, '');
+ assert.equal(get('camera-area').value, 'all');
+});
+
+test('Missing map library keeps navigation available and offers a working retry', async () => {
+ const {get, navigate, context} = dashboardHarness(false);
+ assert.match(get('map-tile-status').textContent, /Retry map/);
+ assert.equal(get('home-gps').textContent, 'Unavailable');
+ assert.equal(get('watch').disabled, true);
+ navigate('lost-phone-assistance');
+ assert.equal(get('lost-phone-assistance').focused, true);
+ await get('retry-map').fire('click');
+ assert.equal(context.reloaded, true);
+});
+
+test('GPS controls, map retry and traffic retry use their existing services', async () => {
+ const h = harness();
+ const calls = {locate: 0, watch: 0, redraw: 0, traffic: 0};
+ const layer = () => new Proxy({}, {get: (_, key) => key === 'redraw' ? () => calls.redraw++ : layer});
+ h.context.L = {map: layer, tileLayer: layer, polyline: layer, layerGroup: layer, control: () => ({addTo(){}})};
+ h.context.navigator.geolocation = {
+  getCurrentPosition() { calls.locate++; },
+  watchPosition() { calls.watch++; return 14; },
+  clearWatch(id) { calls.stopped = id; },
+ };
+ let requestFails = true;
+ h.context.fetch = async url => {
+  if (!String(url).includes('traffic-images')) {
+   calls.traffic++;
+   if (requestFails) throw new Error('offline');
+   return {ok: true, json: async () => ({updated_at: new Date().toISOString(), items: []})};
+  }
+  return {ok: true, json: async () => ({items: []})};
+ };
+ h.run('app.js');
+ await flush();
+ assert.equal(h.get('incident-health').dataset.state, 'unavailable');
+ await h.get('locate').fire('click');
+ await h.get('watch').fire('click');
+ await h.get('watch').fire('click');
+ assert.equal(h.get('gps').textContent, 'Waiting for signal');
+ await h.get('watch').adjacent.fire('click');
+ assert.equal(h.get('watch').adjacent.getAttribute('aria-pressed'), 'false');
+ await h.get('stop').fire('click');
+ assert.equal(h.get('gps').textContent, 'Stopped');
+ await h.get('retry-map').fire('click');
+ requestFails = false;
+ await Promise.all([h.get('retry-traffic').fire('click'), h.get('retry-traffic').fire('click')]);
+ await flush();
+ assert.deepEqual(calls, {locate: 1, watch: 1, redraw: 1, traffic: 4, stopped: 14});
+ assert.equal(h.get('incident-health').dataset.state, 'current');
+ assert.equal(h.get('traffic-refresh-status').textContent, 'Traffic snapshots checked.');
 });
