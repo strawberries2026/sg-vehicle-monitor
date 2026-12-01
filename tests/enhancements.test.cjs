@@ -199,3 +199,37 @@ test('GPS controls, map retry and traffic retry use their existing services', as
  assert.equal(h.get('incident-health').dataset.state, 'current');
  assert.equal(h.get('traffic-refresh-status').textContent, 'Traffic snapshots checked.');
 });
+
+test('Android install assets and dashboard stylesheet are linked and precached', () => {
+ const manifest = JSON.parse(read('manifest.webmanifest'));
+ const sw = read('sw.js');
+ for (const name of ['index.html', 'pwa-check.html']) {
+  const tag = read(name).match(/<link rel="manifest"[^>]+>/)[0];
+  assert.match(tag, /crossorigin="use-credentials"/);
+  const manifestUrl = tag.match(/href="([^"]+)"/)[1];
+  assert.ok(sw.includes("'" + manifestUrl + "'"));
+ }
+ const css = read('index.html').match(/<link rel="stylesheet" href="(\.\/dashboard\.css\?[^"]+)"/)[1];
+ assert.ok(sw.includes("'" + css + "'"));
+ assert.equal(manifest.id, './');
+ assert.equal(manifest.scope, './');
+ assert.equal(manifest.start_url, './');
+ assert.equal(manifest.display, 'standalone');
+ for (const size of [192, 512]) {
+  const icon = manifest.icons.find(item => item.sizes === size + 'x' + size && item.type === 'image/png');
+  assert.ok(icon, 'Missing PNG icon at ' + size);
+  const bytes = fs.readFileSync(path.join(__dirname, '..', icon.src));
+  assert.equal(bytes.subarray(1, 4).toString(), 'PNG');
+  assert.equal(bytes.readUInt32BE(16), size);
+  assert.equal(bytes.readUInt32BE(20), size);
+  assert.ok(sw.includes("'" + icon.src + "'"));
+ }
+});
+
+test('Service worker still registers when the map library is unavailable', () => {
+ const h = harness();
+ let registered;
+ h.context.navigator.serviceWorker = {register: async url => { registered = url; }};
+ h.run('app.js');
+ assert.equal(registered, './sw.js');
+});
