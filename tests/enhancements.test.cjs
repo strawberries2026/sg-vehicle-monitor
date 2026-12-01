@@ -170,6 +170,10 @@ test('Missing map library keeps navigation available and offers a working retry'
 
 test('GPS controls, map retry and traffic retry use their existing services', async () => {
  const h = harness();
+ let now = Date.now();
+ h.context.Date = class extends Date { static now() { return now; } };
+ let refreshGps;
+ h.context.setInterval = fn => { if (fn.name === 'gpsFreshness') refreshGps = fn; };
  const calls = {locate: 0, watch: 0, redraw: 0, traffic: 0};
  const layer = () => new Proxy({redraw: () => calls.redraw++, getZoom: () => 11}, {get: (object, key) => object[key] ?? layer});
  let deviceMarker;
@@ -186,9 +190,11 @@ test('GPS controls, map retry and traffic retry use their existing services', as
  };
  let locateSuccess;
  let locateError;
+ let watchSuccess;
+ let watchError;
  h.context.navigator.geolocation = {
   getCurrentPosition(success, error) { calls.locate++; locateSuccess = success; locateError = error; },
-  watchPosition() { calls.watch++; return 14; },
+  watchPosition(success, error) { calls.watch++; watchSuccess = success; watchError = error; return 14; },
   clearWatch(id) { calls.stopped = id; },
  };
  let requestFails = true;
@@ -215,9 +221,11 @@ test('GPS controls, map retry and traffic retry use their existing services', as
  assert.equal(locate.dataset.state, 'error');
  assert.equal(locate.getAttribute('aria-disabled'), null);
  await locate.fire('click');
- locateSuccess({timestamp: Date.now(), coords: {latitude: 1.35, longitude: 103.8, accuracy: 12}});
+ locateSuccess({timestamp: now, coords: {latitude: 1.35, longitude: 103.8, accuracy: 12}});
  assert.equal(locate.textContent, 'Locate again');
  assert.equal(locate.dataset.state, 'success');
+ assert.match(h.get('status').textContent, /1 GPS reading$/);
+ assert.equal(h.get('gps-freshness').textContent, 'Location fix · just now · ±12 m · This device only');
  assert.equal(deviceMarker.title, 'Your device position');
  assert.equal(deviceMarker.icon.className, 'device-location-marker');
  assert.equal(deviceMarker.icon.html.textContent, 'ME');
@@ -232,13 +240,29 @@ test('GPS controls, map retry and traffic retry use their existing services', as
  assert.match(h.get('device-initials-status').textContent, /letters/);
  assert.equal(deviceMarker.icon.iconAnchor.join(','), '18,18');
  assert.equal(locate.getAttribute('aria-disabled'), null);
+ now += 1000;
  await h.get('watch').fire('click');
  await h.get('watch').fire('click');
  assert.equal(h.get('gps').textContent, 'Waiting for signal');
+ assert.match(h.get('gps-freshness').textContent, /Last known position · 1 second ago/);
+ now += 121000;
+ refreshGps();
+ assert.equal(h.get('gps').textContent, 'Signal stale');
+ assert.equal(h.get('gps-freshness').dataset.state, 'last-known');
+ assert.match(h.get('status').textContent, /last known position/);
+ watchError({code: 3});
+ assert.match(h.get('status').textContent, /Location check timed out/);
+ now += 1000;
+ watchSuccess({timestamp: now, coords: {latitude: 1.35, longitude: 103.8, accuracy: 20}});
+ assert.equal(h.get('gps').textContent, 'GPS active');
+ assert.match(h.get('status').textContent, /Location recovered.*2 GPS readings/);
+ assert.equal(h.get('gps-freshness').textContent, 'Location fix · just now · ±20 m · This device only');
  await h.get('watch').adjacent.fire('click');
  assert.equal(h.get('watch').adjacent.getAttribute('aria-pressed'), 'false');
  await h.get('stop').fire('click');
  assert.equal(h.get('gps').textContent, 'Stopped');
+ await h.get('clear').fire('click');
+ assert.equal(h.get('gps-freshness').textContent, 'No location fix yet');
  await h.get('retry-map').fire('click');
  requestFails = false;
  await Promise.all([h.get('retry-traffic').fire('click'), h.get('retry-traffic').fire('click')]);
