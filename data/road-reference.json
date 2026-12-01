@@ -1,0 +1,3481 @@
+{
+  "schema_version": 1,
+  "checked": "2026-12-02",
+  "sources": {
+    "spf": {
+      "name": "SPF speed enforcement locations",
+      "url": "https://www.police.gov.sg/Knowledge-Hub/Traffic/Traffic-Matters/Speed-Enforcement-Camera-Locations",
+      "checked": "2026-12-02"
+    },
+    "lta": {
+      "name": "LTA ERP Gantry geospatial dataset",
+      "url": "https://datamall.lta.gov.sg/content/datamall/en/static-data.html",
+      "download": "https://datamall.lta.gov.sg/content/dam/datamall/datasets/Geospatial/ERPGantry_Sep2026.zip",
+      "published": "2026-09",
+      "checked": "2026-12-02",
+      "sha256": "6c3fd0a705799caf8b246cf5d5b1cb643afc9c1a431818f53c1b42bee8a76351"
+    }
+  },
+  "cameras": [
+    {
+      "id": "camera-1",
+      "kind": "fixed",
+      "name": "Ayer Rajah Expressway towards City",
+      "lat": 1.298237,
+      "lng": 103.781679,
+      "published": "2025-07-07",
+      "source": "spf"
+    },
+    {
+      "id": "camera-2",
+      "kind": "fixed",
+      "name": "Ayer Rajah Expressway towards Jurong",
+      "lat": 1.298219,
+      "lng": 103.781724,
+      "published": "2025-07-07",
+      "source": "spf"
+    },
+    {
+      "id": "camera-3",
+      "kind": "fixed",
+      "name": "Boon Lay Way towards Commonwealth Avenue West",
+      "lat": 1.344737,
+      "lng": 103.725491,
+      "published": "2025-07-07",
+      "source": "spf"
+    },
+    {
+      "id": "camera-4",
+      "kind": "fixed",
+      "name": "Boon Lay Way towards Jalan Boon Lay",
+      "lat": 1.344746,
+      "lng": 103.725518,
+      "published": "2025-07-07",
+      "source": "spf"
+    },
+    {
+      "id": "camera-5",
+      "kind": "fixed",
+      "name": "Bukit Batok Road towards Chua Chu Kang Road",
+      "lat": 1.360937,
+      "lng": 103.740669,
+      "published": "2025-07-07",
+      "source": "spf"
+    },
+    {
+      "id": "camera-6",
+      "kind": "fixed",
+      "name": "Bukit Batok Road towards Jurong Town Hall Road",
+      "lat": 1.360935,
+      "lng": 103.740684,
+      "published": "2025-07-07",
+      "source": "spf"
+    },
+    {
+      "id": "camera-7",
+      "kind": "fixed",
+      "name": "Bukit Timah Expressway towards Pan Island Expressway",
+      "lat": 1.382324,
+      "lng": 103.775486,
+      "published": "2025-07-07",
+      "source": "spf"
+    },
+    {
+      "id": "camera-8",
+      "kind": "fixed",
+      "name": "Bukit Timah Expressway towards Woodlands",
+      "lat": 1.382225,
+      "lng": 103.775522,
+      "published": "2025-07-07",
+      "source": "spf"
+    },
+    {
+      "id": "camera-9",
+      "kind": "fixed",
+      "name": "Holland Road towards Napier Road",
+      "lat": 1.307201,
+      "lng": 103.811668,
+      "published": "2025-07-07",
+      "source": "spf"
+    },
+    {
+      "id": "camera-10",
+      "kind": "fixed",
+      "name": "Holland Road towards Ulu Pandan Road",
+      "lat": 1.307221,
+      "lng": 103.811638,
+      "published": "2025-07-07",
+      "source": "spf"
+    },
+    {
+      "id": "camera-11",
+      "kind": "fixed",
+      "name": "Pan Island Expressway towards East Coast Parkway",
+      "lat": 1.336981,
+      "lng": 103.808953,
+      "published": "2025-07-07",
+      "source": "spf"
+    },
+    {
+      "id": "camera-12",
+      "kind": "fixed",
+      "name": "Pan Island Expressway towards Tuas",
+      "lat": 1.336982,
+      "lng": 103.808945,
+      "published": "2025-07-07",
+      "source": "spf"
+    },
+    {
+      "id": "camera-13",
+      "kind": "fixed",
+      "name": "Seletar Expressway towards Bukit Timah Expressway",
+      "lat": 1.409028,
+      "lng": 103.807789,
+      "published": "2025-07-07",
+      "source": "spf"
+    },
+    {
+      "id": "camera-14",
+      "kind": "fixed",
+      "name": "Seletar Expressway towards Central Expressway",
+      "lat": 1.409057,
+      "lng": 103.807902,
+      "published": "2025-07-07",
+      "source": "spf"
+    },
+    {
+      "id": "camera-15",
+      "kind": "fixed",
+      "name": "Upper Thomson Road towards Lornie Road",
+      "lat": 1.387064,
+      "lng": 103.820277,
+      "published": "2025-07-07",
+      "source": "spf"
+    },
+    {
+      "id": "camera-16",
+      "kind": "fixed",
+      "name": "Upper Thomson Road towards Sembawang Road",
+      "lat": 1.386601,
+      "lng": 103.820896,
+      "published": "2025-07-07",
+      "source": "spf"
+    },
+    {
+      "id": "camera-17",
+      "kind": "fixed",
+      "name": "Yishun Avenue 1 towards Lentor Avenue",
+      "lat": 1.419921,
+      "lng": 103.848225,
+      "published": "2025-07-07",
+      "source": "spf"
+    },
+    {
+      "id": "camera-18",
+      "kind": "fixed",
+      "name": "Yishun Avenue 2 towards Lentor Avenue",
+      "lat": 1.41531,
+      "lng": 103.832375,
+      "published": "2025-07-07",
+      "source": "spf"
+    },
+    {
+      "id": "camera-19",
+      "kind": "fixed",
+      "name": "Yishun Avenue 2 towards Sembawang Road",
+      "lat": 1.415298,
+      "lng": 103.832285,
+      "published": "2025-07-07",
+      "source": "spf"
+    },
+    {
+      "id": "camera-20",
+      "kind": "fixed",
+      "name": "Yishun Avenue 1 towards Yishun Avenue 8",
+      "lat": 1.412023,
+      "lng": 103.835024,
+      "published": "2025-07-07",
+      "source": "spf"
+    },
+    {
+      "id": "camera-21",
+      "kind": "fixed",
+      "name": "Kallang-Paya Lebar Expressway 2.3 Km towards Tampines Expressway",
+      "lat": 1.3185,
+      "lng": 103.87494,
+      "published": "2025-07-07",
+      "source": "spf"
+    },
+    {
+      "id": "camera-22",
+      "kind": "fixed",
+      "name": "Kallang-Paya Lebar Expressway 4.3 Km towards Tampines Expressway",
+      "lat": 1.32992,
+      "lng": 103.88486,
+      "published": "2025-07-07",
+      "source": "spf"
+    },
+    {
+      "id": "camera-23",
+      "kind": "fixed",
+      "name": "Kallang-Paya Lebar Expressway 7.0 Km towards Tampines Expressway",
+      "lat": 1.34634,
+      "lng": 103.89845,
+      "published": "2025-07-07",
+      "source": "spf"
+    },
+    {
+      "id": "camera-24",
+      "kind": "fixed",
+      "name": "Kallang-Paya Lebar Expressway 1.3 Km towards East Coast Parkway",
+      "lat": 1.31057,
+      "lng": 103.87557,
+      "published": "2025-07-07",
+      "source": "spf"
+    },
+    {
+      "id": "camera-25",
+      "kind": "fixed",
+      "name": "Kallang-Paya Lebar Expressway 4.7 Km towards East Coast Parkway",
+      "lat": 1.33159,
+      "lng": 103.88673,
+      "published": "2025-07-07",
+      "source": "spf"
+    },
+    {
+      "id": "camera-26",
+      "kind": "fixed",
+      "name": "Kallang-Paya Lebar Expressway 7.4 Km towards East Coast Parkway",
+      "lat": 1.34872,
+      "lng": 103.89861,
+      "published": "2025-07-07",
+      "source": "spf"
+    },
+    {
+      "id": "camera-27",
+      "kind": "fixed",
+      "name": "Marina Coastal Expressway 3.6 Km towards Kallang-Paya Lebar Expressway · Camera A",
+      "lat": 1.27931,
+      "lng": 103.87229,
+      "published": "2025-07-07",
+      "source": "spf"
+    },
+    {
+      "id": "camera-28",
+      "kind": "fixed",
+      "name": "Marina Coastal Expressway 3.6 Km towards Kallang-Paya Lebar Expressway · Camera B",
+      "lat": 1.2791,
+      "lng": 103.87248,
+      "published": "2025-07-07",
+      "source": "spf"
+    },
+    {
+      "id": "camera-29",
+      "kind": "fixed",
+      "name": "Marina Coastal Expressway 2.8 Km towards Ayer Rajah Expressway · Camera A",
+      "lat": 1.27447,
+      "lng": 103.86595,
+      "published": "2025-07-07",
+      "source": "spf"
+    },
+    {
+      "id": "camera-30",
+      "kind": "fixed",
+      "name": "Marina Coastal Expressway 2.8 Km towards Ayer Rajah Expressway · Camera B",
+      "lat": 1.27466,
+      "lng": 103.86582,
+      "published": "2025-07-07",
+      "source": "spf"
+    },
+    {
+      "id": "camera-31",
+      "kind": "fixed",
+      "name": "Marina Coastal Expressway 4.3 Km towards Ayer Rajah Expressway · Camera A",
+      "lat": 1.28212,
+      "lng": 103.87658,
+      "published": "2025-07-07",
+      "source": "spf"
+    },
+    {
+      "id": "camera-32",
+      "kind": "fixed",
+      "name": "Marina Coastal Expressway 4.3 Km towards Ayer Rajah Expressway · Camera B",
+      "lat": 1.28236,
+      "lng": 103.87639,
+      "published": "2025-07-07",
+      "source": "spf"
+    },
+    {
+      "id": "camera-33",
+      "kind": "fixed",
+      "name": "Marina Coastal Expressway 5.8 Km towards Ayer Rajah Expressway",
+      "lat": 1.29409,
+      "lng": 103.87581,
+      "published": "2025-07-07",
+      "source": "spf"
+    },
+    {
+      "id": "camera-34",
+      "kind": "mobile",
+      "name": "BKE (near LP 439) at Turf Club Ave (exit) -> Woodlands Checkpoint",
+      "lat": 1.4228408,
+      "lng": 103.7710338,
+      "published": "2026-07-01",
+      "source": "spf"
+    },
+    {
+      "id": "camera-35",
+      "kind": "mobile",
+      "name": "Clementi Ave 6 (near LP 21) -> AYE",
+      "lat": 1.32753,
+      "lng": 103.76426,
+      "published": "2026-07-01",
+      "source": "spf"
+    },
+    {
+      "id": "camera-36",
+      "kind": "mobile",
+      "name": "Seletar Link (LP 37) -> Seletar North Link",
+      "lat": 1.40764,
+      "lng": 103.88511,
+      "published": "2026-07-01",
+      "source": "spf"
+    },
+    {
+      "id": "camera-37",
+      "kind": "mobile",
+      "name": "Sengkang West Road (Lp 41) -> Seletar Rd",
+      "lat": 1.3945392,
+      "lng": 103.8691929,
+      "published": "2026-07-01",
+      "source": "spf"
+    },
+    {
+      "id": "camera-38",
+      "kind": "mobile",
+      "name": "Upper Changi Road East (near L/P 82F) -> Simei Rd",
+      "lat": 1.345757,
+      "lng": 103.962857,
+      "published": "2026-07-01",
+      "source": "spf"
+    },
+    {
+      "id": "camera-39",
+      "kind": "average",
+      "name": "Tanah Merah Coast Road between Lamp Post 361A and Lamp Post 504A towards Aviation Park Road · Point 1",
+      "lat": 1.31955,
+      "lng": 104.016,
+      "published": "2025-07-07",
+      "source": "spf"
+    },
+    {
+      "id": "camera-40",
+      "kind": "average",
+      "name": "Tanah Merah Coast Road between Lamp Post 361A and Lamp Post 504A towards Aviation Park Road · Point 2",
+      "lat": 1.31956,
+      "lng": 104.016,
+      "published": "2025-07-07",
+      "source": "spf"
+    },
+    {
+      "id": "camera-41",
+      "kind": "average",
+      "name": "Tanah Merah Coast Road between Lamp Post 361A and Lamp Post 504A towards Aviation Park Road · Point 3",
+      "lat": 1.33557,
+      "lng": 104.023,
+      "published": "2025-07-07",
+      "source": "spf"
+    },
+    {
+      "id": "camera-42",
+      "kind": "average",
+      "name": "Tanah Merah Coast Road between Lamp Post 361A and Lamp Post 504A towards Aviation Park Road · Point 4",
+      "lat": 1.33556,
+      "lng": 104.023,
+      "published": "2025-07-07",
+      "source": "spf"
+    },
+    {
+      "id": "camera-43",
+      "kind": "average",
+      "name": "Tanah Merah Coast Road between Lamp Post 361A and Lamp Post 504A towards Aviation Park Road · Point 5",
+      "lat": 1.34912,
+      "lng": 104.029,
+      "published": "2025-07-07",
+      "source": "spf"
+    },
+    {
+      "id": "camera-44",
+      "kind": "average",
+      "name": "Tanah Merah Coast Road between Lamp Post 361A and Lamp Post 504A towards Aviation Park Road · Point 6",
+      "lat": 1.34909,
+      "lng": 104.029,
+      "published": "2025-07-07",
+      "source": "spf"
+    },
+    {
+      "id": "camera-45",
+      "kind": "average",
+      "name": "Tanah Merah Coast Road between Lamp Post 504 and Lamp Post 361 towards East Coast Parkway · Point 1",
+      "lat": 1.31964,
+      "lng": 104.016,
+      "published": "2025-07-07",
+      "source": "spf"
+    },
+    {
+      "id": "camera-46",
+      "kind": "average",
+      "name": "Tanah Merah Coast Road between Lamp Post 504 and Lamp Post 361 towards East Coast Parkway · Point 2",
+      "lat": 1.31948,
+      "lng": 104.016,
+      "published": "2025-07-07",
+      "source": "spf"
+    },
+    {
+      "id": "camera-47",
+      "kind": "average",
+      "name": "Tanah Merah Coast Road between Lamp Post 504 and Lamp Post 361 towards East Coast Parkway · Point 3",
+      "lat": 1.334675,
+      "lng": 104.023,
+      "published": "2025-07-07",
+      "source": "spf"
+    },
+    {
+      "id": "camera-48",
+      "kind": "average",
+      "name": "Tanah Merah Coast Road between Lamp Post 504 and Lamp Post 361 towards East Coast Parkway · Point 4",
+      "lat": 1.334674,
+      "lng": 104.023,
+      "published": "2025-07-07",
+      "source": "spf"
+    },
+    {
+      "id": "camera-49",
+      "kind": "average",
+      "name": "Tanah Merah Coast Road between Lamp Post 504 and Lamp Post 361 towards East Coast Parkway · Point 5",
+      "lat": 1.34914,
+      "lng": 104.029,
+      "published": "2025-07-07",
+      "source": "spf"
+    },
+    {
+      "id": "camera-50",
+      "kind": "average",
+      "name": "Tanah Merah Coast Road between Lamp Post 504 and Lamp Post 361 towards East Coast Parkway · Point 6",
+      "lat": 1.34908,
+      "lng": 104.029,
+      "published": "2025-07-07",
+      "source": "spf"
+    },
+    {
+      "id": "camera-51",
+      "kind": "laser",
+      "name": "Aviation Park Road Towards Nicoll Drive",
+      "lat": 1.36299,
+      "lng": 104.020575,
+      "published": "2026-07-29",
+      "source": "spf"
+    },
+    {
+      "id": "camera-52",
+      "kind": "laser",
+      "name": "Ayer Rajah Expressway (22 Km) Towards Marina Coastal Expressway",
+      "lat": 1.322029,
+      "lng": 103.670658,
+      "published": "2026-07-29",
+      "source": "spf"
+    },
+    {
+      "id": "camera-53",
+      "kind": "laser",
+      "name": "Ayer Rajah Expressway (22 Km) Towards Tuas",
+      "lat": 1.322029,
+      "lng": 103.670658,
+      "published": "2026-07-29",
+      "source": "spf"
+    },
+    {
+      "id": "camera-54",
+      "kind": "laser",
+      "name": "Braddell Road Towards Bartley Road",
+      "lat": 1.343238,
+      "lng": 103.855579,
+      "published": "2026-07-29",
+      "source": "spf"
+    },
+    {
+      "id": "camera-55",
+      "kind": "laser",
+      "name": "Braddell Road Towards Lornie Road",
+      "lat": 1.343716,
+      "lng": 103.850741,
+      "published": "2026-07-29",
+      "source": "spf"
+    },
+    {
+      "id": "camera-56",
+      "kind": "laser",
+      "name": "Bukit Timah Expressway (1.5 Km) Towards Pan Island Expressway",
+      "lat": 1.356713,
+      "lng": 103.783556,
+      "published": "2026-07-29",
+      "source": "spf"
+    },
+    {
+      "id": "camera-57",
+      "kind": "laser",
+      "name": "Bukit Timah Expressway (1.5 Km) Towards Woodlands Checkpoint",
+      "lat": 1.356713,
+      "lng": 103.783556,
+      "published": "2026-07-29",
+      "source": "spf"
+    },
+    {
+      "id": "camera-58",
+      "kind": "laser",
+      "name": "Bukit Timah Rd L/P 105 Towards Upper Bukit Timah Rd",
+      "lat": 1.319268,
+      "lng": 103.829233,
+      "published": "2026-07-29",
+      "source": "spf"
+    },
+    {
+      "id": "camera-59",
+      "kind": "laser",
+      "name": "Central Expressway (12 Km) Towards Ayer Rajah Expressway",
+      "lat": 1.361815,
+      "lng": 103.858731,
+      "published": "2026-07-29",
+      "source": "spf"
+    },
+    {
+      "id": "camera-60",
+      "kind": "laser",
+      "name": "Central Expressway (12 Km) Towards Seletar Expressway",
+      "lat": 1.361815,
+      "lng": 103.858731,
+      "published": "2026-07-29",
+      "source": "spf"
+    },
+    {
+      "id": "camera-61",
+      "kind": "laser",
+      "name": "Clementi Avenue 6 Towards Ayer Rajah Expressway",
+      "lat": 1.320823,
+      "lng": 103.763832,
+      "published": "2026-07-29",
+      "source": "spf"
+    },
+    {
+      "id": "camera-62",
+      "kind": "laser",
+      "name": "Clementi Avenue 6 Towards Pan Island Expressway",
+      "lat": 1.320823,
+      "lng": 103.763832,
+      "published": "2026-07-29",
+      "source": "spf"
+    },
+    {
+      "id": "camera-63",
+      "kind": "laser",
+      "name": "Commonwealth Avenue West Towards Boon Lay Way",
+      "lat": 1.311354,
+      "lng": 103.778325,
+      "published": "2026-07-29",
+      "source": "spf"
+    },
+    {
+      "id": "camera-64",
+      "kind": "laser",
+      "name": "Commonwealth Avenue West Towards Commonwealth Avenue",
+      "lat": 1.311663,
+      "lng": 103.778537,
+      "published": "2026-07-29",
+      "source": "spf"
+    },
+    {
+      "id": "camera-65",
+      "kind": "laser",
+      "name": "East Coast Parkway (9 Km) Towards Changi Airport",
+      "lat": 1.303838,
+      "lng": 103.918697,
+      "published": "2026-07-29",
+      "source": "spf"
+    },
+    {
+      "id": "camera-66",
+      "kind": "laser",
+      "name": "East Coast Parkway (9 Km) Towards Sheares Avenue",
+      "lat": 1.303838,
+      "lng": 103.918697,
+      "published": "2026-07-29",
+      "source": "spf"
+    },
+    {
+      "id": "camera-67",
+      "kind": "laser",
+      "name": "Jalan Buroh Towards Pioneer Road",
+      "lat": 1.314275,
+      "lng": 103.712791,
+      "published": "2026-07-29",
+      "source": "spf"
+    },
+    {
+      "id": "camera-68",
+      "kind": "laser",
+      "name": "Kranji Expressway (3.5 Km) Towards Bke",
+      "lat": 1.388022,
+      "lng": 103.743225,
+      "published": "2026-07-29",
+      "source": "spf"
+    },
+    {
+      "id": "camera-69",
+      "kind": "laser",
+      "name": "Kranji Expressway (3.5 Km) Towards Pan Island Expressway",
+      "lat": 1.388022,
+      "lng": 103.743225,
+      "published": "2026-07-29",
+      "source": "spf"
+    },
+    {
+      "id": "camera-70",
+      "kind": "laser",
+      "name": "Lornie Road Towards Adam Road",
+      "lat": 1.342575,
+      "lng": 103.837557,
+      "published": "2026-07-29",
+      "source": "spf"
+    },
+    {
+      "id": "camera-71",
+      "kind": "laser",
+      "name": "Lornie Road Towards Braddell Road",
+      "lat": 1.342575,
+      "lng": 103.837557,
+      "published": "2026-07-29",
+      "source": "spf"
+    },
+    {
+      "id": "camera-72",
+      "kind": "laser",
+      "name": "Mandai Road Towards Mandai Avenue",
+      "lat": 1.412606,
+      "lng": 103.788503,
+      "published": "2026-07-29",
+      "source": "spf"
+    },
+    {
+      "id": "camera-73",
+      "kind": "laser",
+      "name": "Mandai Road Towards Woodlands Road",
+      "lat": 1.412411,
+      "lng": 103.788858,
+      "published": "2026-07-29",
+      "source": "spf"
+    },
+    {
+      "id": "camera-74",
+      "kind": "laser",
+      "name": "Nicoll Highway Towards Esplanade Drive",
+      "lat": 1.300694,
+      "lng": 103.863207,
+      "published": "2026-07-29",
+      "source": "spf"
+    },
+    {
+      "id": "camera-75",
+      "kind": "laser",
+      "name": "Nicoll Highway Towards Guillemard Road",
+      "lat": 1.300694,
+      "lng": 103.863207,
+      "published": "2026-07-29",
+      "source": "spf"
+    },
+    {
+      "id": "camera-76",
+      "kind": "laser",
+      "name": "Pan Island Expressway (10 Km) Towards Changi Airport",
+      "lat": 1.325335,
+      "lng": 103.902437,
+      "published": "2026-07-29",
+      "source": "spf"
+    },
+    {
+      "id": "camera-77",
+      "kind": "laser",
+      "name": "Pan Island Expressway (10 Km) Towards Tuas",
+      "lat": 1.325335,
+      "lng": 103.902437,
+      "published": "2026-07-29",
+      "source": "spf"
+    },
+    {
+      "id": "camera-78",
+      "kind": "laser",
+      "name": "Pan Island Expressway (17 Km) Towards Changi Airport",
+      "lat": 1.329619,
+      "lng": 103.84447,
+      "published": "2026-07-29",
+      "source": "spf"
+    },
+    {
+      "id": "camera-79",
+      "kind": "laser",
+      "name": "Pan Island Expressway (17 Km) Towards Tuas",
+      "lat": 1.329619,
+      "lng": 103.84447,
+      "published": "2026-07-29",
+      "source": "spf"
+    },
+    {
+      "id": "camera-80",
+      "kind": "laser",
+      "name": "Pan Island Expressway (38.5 Km) Towards Changi Airport",
+      "lat": 1.342927,
+      "lng": 103.686432,
+      "published": "2026-07-29",
+      "source": "spf"
+    },
+    {
+      "id": "camera-81",
+      "kind": "laser",
+      "name": "Pan Island Expressway (38.5 Km) Towards Tuas",
+      "lat": 1.342927,
+      "lng": 103.686432,
+      "published": "2026-07-29",
+      "source": "spf"
+    },
+    {
+      "id": "camera-82",
+      "kind": "laser",
+      "name": "Sengkang West Way (Lamp-Post 179) Towards Sengkang East Way",
+      "lat": 1.395678,
+      "lng": 103.87994,
+      "published": "2026-07-29",
+      "source": "spf"
+    },
+    {
+      "id": "camera-83",
+      "kind": "laser",
+      "name": "Sengkang West Way (Lamp-Post 182) Towards Seletar West Road 3",
+      "lat": 1.395678,
+      "lng": 103.87994,
+      "published": "2026-07-29",
+      "source": "spf"
+    },
+    {
+      "id": "camera-84",
+      "kind": "laser",
+      "name": "Tampines Avenue 10 Towards Bartley Road East",
+      "lat": 1.362451,
+      "lng": 103.930999,
+      "published": "2026-07-29",
+      "source": "spf"
+    },
+    {
+      "id": "camera-85",
+      "kind": "laser",
+      "name": "Tampines Avenue 10 Towards Tampines Expressway",
+      "lat": 1.353712,
+      "lng": 103.927684,
+      "published": "2026-07-29",
+      "source": "spf"
+    },
+    {
+      "id": "camera-86",
+      "kind": "laser",
+      "name": "Tampines Avenue 5 Towards Simei Avenue",
+      "lat": 1.348435,
+      "lng": 103.942033,
+      "published": "2026-07-29",
+      "source": "spf"
+    },
+    {
+      "id": "camera-87",
+      "kind": "laser",
+      "name": "Tampines Avenue 5 Towards Tampines Industrial Avenue 3",
+      "lat": 1.348413,
+      "lng": 103.941928,
+      "published": "2026-07-29",
+      "source": "spf"
+    },
+    {
+      "id": "camera-88",
+      "kind": "laser",
+      "name": "Tampines Expressway (12.5 Km) Towards Pan Island Expressway",
+      "lat": 1.401145,
+      "lng": 103.872365,
+      "published": "2026-07-29",
+      "source": "spf"
+    },
+    {
+      "id": "camera-89",
+      "kind": "laser",
+      "name": "Tampines Expressway (12.5 Km) Towards Seletar Expressway",
+      "lat": 1.401145,
+      "lng": 103.872365,
+      "published": "2026-07-29",
+      "source": "spf"
+    },
+    {
+      "id": "camera-90",
+      "kind": "laser",
+      "name": "Tampines Expressway (8 Km) Towards Pan Island Expressway",
+      "lat": 1.391584,
+      "lng": 103.909466,
+      "published": "2026-07-29",
+      "source": "spf"
+    },
+    {
+      "id": "camera-91",
+      "kind": "laser",
+      "name": "Tampines Expressway (8 Km) Towards Seletar Expressway",
+      "lat": 1.391584,
+      "lng": 103.909466,
+      "published": "2026-07-29",
+      "source": "spf"
+    },
+    {
+      "id": "camera-92",
+      "kind": "laser",
+      "name": "Upper Thomson Road Towards Lornie Road",
+      "lat": 1.363819,
+      "lng": 103.828051,
+      "published": "2026-07-29",
+      "source": "spf"
+    },
+    {
+      "id": "camera-93",
+      "kind": "laser",
+      "name": "Upper Thomson Road Towards Sembawang Road",
+      "lat": 1.363819,
+      "lng": 103.828051,
+      "published": "2026-07-29",
+      "source": "spf"
+    },
+    {
+      "id": "camera-94",
+      "kind": "laser",
+      "name": "West Coast Highway Towards Jalan Buroh",
+      "lat": 1.289308,
+      "lng": 103.773418,
+      "published": "2026-07-29",
+      "source": "spf"
+    },
+    {
+      "id": "camera-95",
+      "kind": "laser",
+      "name": "West Coast Highway Towards Jalan Buroh",
+      "lat": 1.301656,
+      "lng": 103.762136,
+      "published": "2026-07-29",
+      "source": "spf"
+    },
+    {
+      "id": "camera-96",
+      "kind": "laser",
+      "name": "West Coast Highway Towards Pasir Panjang Road",
+      "lat": 1.289308,
+      "lng": 103.773418,
+      "published": "2026-07-29",
+      "source": "spf"
+    },
+    {
+      "id": "camera-97",
+      "kind": "laser",
+      "name": "West Coast Highway Towards Pasir Panjang Road",
+      "lat": 1.301713,
+      "lng": 103.762249,
+      "published": "2026-07-29",
+      "source": "spf"
+    },
+    {
+      "id": "camera-98",
+      "kind": "laser",
+      "name": "Woodlands Avenue 12 Towards Woodlands Avenue 10",
+      "lat": 1.436269,
+      "lng": 103.80695,
+      "published": "2026-07-29",
+      "source": "spf"
+    },
+    {
+      "id": "camera-99",
+      "kind": "laser",
+      "name": "Woodlands Avenue 2 Towards Riverside Road",
+      "lat": 1.430453,
+      "lng": 103.787296,
+      "published": "2026-07-29",
+      "source": "spf"
+    },
+    {
+      "id": "camera-100",
+      "kind": "laser",
+      "name": "Woodlands Avenue 2 Towards Seletar Expressway",
+      "lat": 1.43043,
+      "lng": 103.787411,
+      "published": "2026-07-29",
+      "source": "spf"
+    }
+  ],
+  "gantries": [
+    {
+      "id": "erp-1",
+      "kind": "erp",
+      "name": "AYE between Portsdown Road and Alexandra Road · Gantry 36",
+      "reference": "36",
+      "road_code": "AYE00N",
+      "lat": 1.286743,
+      "lng": 103.796802,
+      "published": "2026-09",
+      "source": "lta",
+      "group": "erp-group-17",
+      "ambiguous_reference": false
+    },
+    {
+      "id": "erp-2",
+      "kind": "erp",
+      "name": "Shenton Way- Chinatown · Gantry 6",
+      "reference": "6",
+      "road_code": "ANS25K",
+      "lat": 1.273307,
+      "lng": 103.844415,
+      "published": "2026-09",
+      "source": "lta",
+      "group": "erp-group-2",
+      "ambiguous_reference": false
+    },
+    {
+      "id": "erp-3",
+      "kind": "erp",
+      "name": "CTE after Braddell Road, Serangoon Road, and Balestier slip road · Gantry 33",
+      "reference": "33",
+      "road_code": "SER08M",
+      "lat": 1.329084,
+      "lng": 103.864612,
+      "published": "2026-09",
+      "source": "lta",
+      "group": "erp-group-21",
+      "ambiguous_reference": false
+    },
+    {
+      "id": "erp-4",
+      "kind": "erp",
+      "name": "KPE slip road into citybound ECP · Gantry 80",
+      "reference": "80",
+      "road_code": "ZZZ90A",
+      "lat": 1.293877,
+      "lng": 103.875382,
+      "published": "2026-09",
+      "source": "lta",
+      "group": "erp-group-28",
+      "ambiguous_reference": false
+    },
+    {
+      "id": "erp-5",
+      "kind": "erp",
+      "name": "Orchard · Gantry 4",
+      "reference": "4",
+      "road_code": "ORL00T",
+      "lat": 1.300642,
+      "lng": 103.834937,
+      "published": "2026-09",
+      "source": "lta",
+      "group": "erp-group-3",
+      "ambiguous_reference": false
+    },
+    {
+      "id": "erp-6",
+      "kind": "erp",
+      "name": "New Bridge Road, South Bridge Road, Southbound Fullerton Road, and Southbound Bayfront Ave Gantries · Gantry 61",
+      "reference": "61",
+      "road_code": "NEB00L",
+      "lat": 1.28926,
+      "lng": 103.847712,
+      "published": "2026-09",
+      "source": "lta",
+      "group": "erp-group-6",
+      "ambiguous_reference": false
+    },
+    {
+      "id": "erp-7",
+      "kind": "erp",
+      "name": "Eu Tong Sen St at Central, Northbound Fullerton Road, and Northbound Bayfront Ave Gantries · Gantry 66",
+      "reference": "66",
+      "road_code": "BAA00S",
+      "lat": 1.285437,
+      "lng": 103.860738,
+      "published": "2026-09",
+      "source": "lta",
+      "group": "erp-group-7",
+      "ambiguous_reference": false
+    },
+    {
+      "id": "erp-8",
+      "kind": "erp",
+      "name": "New Bridge Road, South Bridge Road, Southbound Fullerton Road, and Southbound Bayfront Ave Gantries · Gantry 64",
+      "reference": "64",
+      "road_code": "FUL00P",
+      "lat": 1.285959,
+      "lng": 103.853786,
+      "published": "2026-09",
+      "source": "lta",
+      "group": "erp-group-6",
+      "ambiguous_reference": false
+    },
+    {
+      "id": "erp-9",
+      "kind": "erp",
+      "name": "Eu Tong Sen St at Central, Northbound Fullerton Road, and Northbound Bayfront Ave Gantries · Gantry 63",
+      "reference": "63",
+      "road_code": "FUL00P",
+      "lat": 1.285962,
+      "lng": 103.853587,
+      "published": "2026-09",
+      "source": "lta",
+      "group": "erp-group-7",
+      "ambiguous_reference": false
+    },
+    {
+      "id": "erp-10",
+      "kind": "erp",
+      "name": "MCE eastbound after entry from Maxwell Road, on slip road after Marina Boulevard · Gantry 92",
+      "reference": "92",
+      "road_code": "ZZZ028",
+      "lat": 1.274653,
+      "lng": 103.865773,
+      "published": "2026-09",
+      "source": "lta",
+      "group": "erp-group-31",
+      "ambiguous_reference": false
+    },
+    {
+      "id": "erp-11",
+      "kind": "erp",
+      "name": "Dunearn Road eastbound after Dunkirk Avenue · Gantry 44",
+      "reference": "44",
+      "road_code": "DUN01H",
+      "lat": 1.321135,
+      "lng": 103.825303,
+      "published": "2026-09",
+      "source": "lta",
+      "group": "erp-group-9",
+      "ambiguous_reference": false
+    },
+    {
+      "id": "erp-12",
+      "kind": "erp",
+      "name": "Orchard · Gantry 27",
+      "reference": "27",
+      "road_code": "CAI00K",
+      "lat": 1.305698,
+      "lng": 103.837647,
+      "published": "2026-09",
+      "source": "lta",
+      "group": "erp-group-3",
+      "ambiguous_reference": false
+    },
+    {
+      "id": "erp-13",
+      "kind": "erp",
+      "name": "Shenton Way- Chinatown · Gantry 24",
+      "reference": "24",
+      "road_code": "MER08U",
+      "lat": 1.290048,
+      "lng": 103.842397,
+      "published": "2026-09",
+      "source": "lta",
+      "group": "erp-group-2",
+      "ambiguous_reference": false
+    },
+    {
+      "id": "erp-14",
+      "kind": "erp",
+      "name": "Shenton Way- Chinatown · Gantry 5",
+      "reference": "5",
+      "road_code": "LIK04H",
+      "lat": 1.273467,
+      "lng": 103.841867,
+      "published": "2026-09",
+      "source": "lta",
+      "group": "erp-group-2",
+      "ambiguous_reference": false
+    },
+    {
+      "id": "erp-15",
+      "kind": "erp",
+      "name": "ERP gantry 28 · REA01D",
+      "reference": "28",
+      "road_code": "REA01D",
+      "lat": 1.304257,
+      "lng": 103.866364,
+      "published": "2026-09",
+      "source": "lta",
+      "group": "erp-group-2",
+      "ambiguous_reference": true
+    },
+    {
+      "id": "erp-16",
+      "kind": "erp",
+      "name": "PIE eastbound after Adam Road and Mount Pleasant slip road into the eastbound PIE · Gantry 38",
+      "reference": "38",
+      "road_code": "MOP01J",
+      "lat": 1.327605,
+      "lng": 103.828317,
+      "published": "2026-09",
+      "source": "lta",
+      "group": "erp-group-33",
+      "ambiguous_reference": false
+    },
+    {
+      "id": "erp-17",
+      "kind": "erp",
+      "name": "Orchard · Gantry 13",
+      "reference": "13",
+      "road_code": "ORC00F",
+      "lat": 1.304795,
+      "lng": 103.83224,
+      "published": "2026-09",
+      "source": "lta",
+      "group": "erp-group-3",
+      "ambiguous_reference": false
+    },
+    {
+      "id": "erp-18",
+      "kind": "erp",
+      "name": "Geylang Bahru westbound after Geylang Bahru Terrace · Gantry 58",
+      "reference": "58",
+      "road_code": "GEB00B",
+      "lat": 1.320148,
+      "lng": 103.871763,
+      "published": "2026-09",
+      "source": "lta",
+      "group": "erp-group-10",
+      "ambiguous_reference": false
+    },
+    {
+      "id": "erp-19",
+      "kind": "erp",
+      "name": "PIE slip road into CTE · Gantry 42",
+      "reference": "42",
+      "road_code": "PAE02K",
+      "lat": 1.329006,
+      "lng": 103.864616,
+      "published": "2026-09",
+      "source": "lta",
+      "group": "erp-group-34",
+      "ambiguous_reference": false
+    },
+    {
+      "id": "erp-20",
+      "kind": "erp",
+      "name": "Orchard · Gantry 15",
+      "reference": "15",
+      "road_code": "KIL01H",
+      "lat": 1.299514,
+      "lng": 103.839831,
+      "published": "2026-09",
+      "source": "lta",
+      "group": "erp-group-3",
+      "ambiguous_reference": false
+    },
+    {
+      "id": "erp-21",
+      "kind": "erp",
+      "name": "Orchard · Gantry 12",
+      "reference": "12",
+      "road_code": "OXL00A",
+      "lat": 1.299254,
+      "lng": 103.841383,
+      "published": "2026-09",
+      "source": "lta",
+      "group": "erp-group-3",
+      "ambiguous_reference": false
+    },
+    {
+      "id": "erp-22",
+      "kind": "erp",
+      "name": "Shenton Way- Chinatown · Gantry 20",
+      "reference": "20",
+      "road_code": "CEE00K",
+      "lat": 1.287802,
+      "lng": 103.842721,
+      "published": "2026-09",
+      "source": "lta",
+      "group": "erp-group-2",
+      "ambiguous_reference": false
+    },
+    {
+      "id": "erp-23",
+      "kind": "erp",
+      "name": "Eu Tong Sen St at Central, Northbound Fullerton Road, and Northbound Bayfront Ave Gantries · Gantry 60",
+      "reference": "60",
+      "road_code": "EUS01A",
+      "lat": 1.28939,
+      "lng": 103.847598,
+      "published": "2026-09",
+      "source": "lta",
+      "group": "erp-group-7",
+      "ambiguous_reference": false
+    },
+    {
+      "id": "erp-24",
+      "kind": "erp",
+      "name": "Orchard · Gantry 14",
+      "reference": "14",
+      "road_code": "ORT00W",
+      "lat": 1.303526,
+      "lng": 103.83264,
+      "published": "2026-09",
+      "source": "lta",
+      "group": "erp-group-3",
+      "ambiguous_reference": false
+    },
+    {
+      "id": "erp-25",
+      "kind": "erp",
+      "name": "Shenton Way- Chinatown · Gantry 19",
+      "reference": "19",
+      "road_code": "HAV00N",
+      "lat": 1.288441,
+      "lng": 103.841591,
+      "published": "2026-09",
+      "source": "lta",
+      "group": "erp-group-2",
+      "ambiguous_reference": false
+    },
+    {
+      "id": "erp-26",
+      "kind": "erp",
+      "name": "Orchard · Gantry 21",
+      "reference": "21",
+      "road_code": "BUY00W",
+      "lat": 1.300568,
+      "lng": 103.843194,
+      "published": "2026-09",
+      "source": "lta",
+      "group": "erp-group-3",
+      "ambiguous_reference": false
+    },
+    {
+      "id": "erp-27",
+      "kind": "erp",
+      "name": "Orchard · Gantry 26",
+      "reference": "26",
+      "road_code": "CEE00K",
+      "lat": 1.297703,
+      "lng": 103.843711,
+      "published": "2026-09",
+      "source": "lta",
+      "group": "erp-group-3",
+      "ambiguous_reference": false
+    },
+    {
+      "id": "erp-28",
+      "kind": "erp",
+      "name": "Bugis-Marina Centre · Gantry 10",
+      "reference": "10",
+      "road_code": "QUS00Z",
+      "lat": 1.301291,
+      "lng": 103.854948,
+      "published": "2026-09",
+      "source": "lta",
+      "group": "erp-group-1",
+      "ambiguous_reference": false
+    },
+    {
+      "id": "erp-29",
+      "kind": "erp",
+      "name": "Bugis-Marina Centre · Gantry 1",
+      "reference": "1",
+      "road_code": "VIS00Q",
+      "lat": 1.300404,
+      "lng": 103.855752,
+      "published": "2026-09",
+      "source": "lta",
+      "group": "erp-group-1",
+      "ambiguous_reference": false
+    },
+    {
+      "id": "erp-30",
+      "kind": "erp",
+      "name": "Bugis-Marina Centre · Gantry 16",
+      "reference": "16",
+      "road_code": "BEA00Y",
+      "lat": 1.297949,
+      "lng": 103.857692,
+      "published": "2026-09",
+      "source": "lta",
+      "group": "erp-group-1",
+      "ambiguous_reference": false
+    },
+    {
+      "id": "erp-31",
+      "kind": "erp",
+      "name": "Bugis-Marina Centre · Gantry 11",
+      "reference": "11",
+      "road_code": "NOB02Q",
+      "lat": 1.299621,
+      "lng": 103.856457,
+      "published": "2026-09",
+      "source": "lta",
+      "group": "erp-group-1",
+      "ambiguous_reference": false
+    },
+    {
+      "id": "erp-32",
+      "kind": "erp",
+      "name": "ERP gantry 28 · CEB02Y",
+      "reference": "28",
+      "road_code": "CEB02Y",
+      "lat": 1.27442,
+      "lng": 103.860562,
+      "published": "2026-09",
+      "source": "lta",
+      "group": "erp-group-2",
+      "ambiguous_reference": true
+    },
+    {
+      "id": "erp-33",
+      "kind": "erp",
+      "name": "Thomson Road southbound after Toa Payoh Rise · Gantry 39",
+      "reference": "39",
+      "road_code": "THO00S",
+      "lat": 1.336294,
+      "lng": 103.837206,
+      "published": "2026-09",
+      "source": "lta",
+      "group": "erp-group-14",
+      "ambiguous_reference": false
+    },
+    {
+      "id": "erp-34",
+      "kind": "erp",
+      "name": "Orchard · Gantry 22",
+      "reference": "22",
+      "road_code": "KRA00N",
+      "lat": 1.301622,
+      "lng": 103.841987,
+      "published": "2026-09",
+      "source": "lta",
+      "group": "erp-group-3",
+      "ambiguous_reference": false
+    },
+    {
+      "id": "erp-35",
+      "kind": "erp",
+      "name": "CTE after Braddell Road, Serangoon Road, and Balestier slip road · Gantry 34",
+      "reference": "34",
+      "road_code": "BAL04S",
+      "lat": 1.318356,
+      "lng": 103.851642,
+      "published": "2026-09",
+      "source": "lta",
+      "group": "erp-group-21",
+      "ambiguous_reference": false
+    },
+    {
+      "id": "erp-36",
+      "kind": "erp",
+      "name": "Shenton Way- Chinatown · Gantry 25",
+      "reference": "25",
+      "road_code": "CEE00K",
+      "lat": 1.288699,
+      "lng": 103.844417,
+      "published": "2026-09",
+      "source": "lta",
+      "group": "erp-group-2",
+      "ambiguous_reference": false
+    },
+    {
+      "id": "erp-37",
+      "kind": "erp",
+      "name": "Dunearn Road eastbound after Dunkirk Avenue · Gantry 43",
+      "reference": "43",
+      "road_code": "DUN01H",
+      "lat": 1.321577,
+      "lng": 103.823636,
+      "published": "2026-09",
+      "source": "lta",
+      "group": "erp-group-9",
+      "ambiguous_reference": false
+    },
+    {
+      "id": "erp-38",
+      "kind": "erp",
+      "name": "Bugis-Marina Centre · Gantry 17",
+      "reference": "17",
+      "road_code": "TEB05A",
+      "lat": 1.295998,
+      "lng": 103.859687,
+      "published": "2026-09",
+      "source": "lta",
+      "group": "erp-group-1",
+      "ambiguous_reference": false
+    },
+    {
+      "id": "erp-39",
+      "kind": "erp",
+      "name": "PIE after Kallang Bahru exit, PIE Slip Road into Bendeemer Rd · Gantry 32",
+      "reference": "32",
+      "road_code": "PAE02K",
+      "lat": 1.326321,
+      "lng": 103.870506,
+      "published": "2026-09",
+      "source": "lta",
+      "group": "erp-group-32",
+      "ambiguous_reference": false
+    },
+    {
+      "id": "erp-40",
+      "kind": "erp",
+      "name": "PIE after Kallang Bahru exit, PIE Slip Road into Bendeemer Rd · Gantry 45",
+      "reference": "45",
+      "road_code": "PAE02K",
+      "lat": 1.326222,
+      "lng": 103.870406,
+      "published": "2026-09",
+      "source": "lta",
+      "group": "erp-group-32",
+      "ambiguous_reference": false
+    },
+    {
+      "id": "erp-41",
+      "kind": "erp",
+      "name": "PIE eastbound after Adam Road and Mount Pleasant slip road into the eastbound PIE · Gantry 37",
+      "reference": "37",
+      "road_code": "PAE02K",
+      "lat": 1.330684,
+      "lng": 103.819901,
+      "published": "2026-09",
+      "source": "lta",
+      "group": "erp-group-33",
+      "ambiguous_reference": false
+    },
+    {
+      "id": "erp-42",
+      "kind": "erp",
+      "name": "Bugis-Marina Centre · Gantry 2",
+      "reference": "2",
+      "road_code": "NIH00F",
+      "lat": 1.299633,
+      "lng": 103.861945,
+      "published": "2026-09",
+      "source": "lta",
+      "group": "erp-group-1",
+      "ambiguous_reference": false
+    },
+    {
+      "id": "erp-43",
+      "kind": "erp",
+      "name": "Bugis-Marina Centre · Gantry 18",
+      "reference": "18",
+      "road_code": "REB03D",
+      "lat": 1.296217,
+      "lng": 103.862406,
+      "published": "2026-09",
+      "source": "lta",
+      "group": "erp-group-1",
+      "ambiguous_reference": false
+    },
+    {
+      "id": "erp-44",
+      "kind": "erp",
+      "name": "Upper Boon Keng Road near Lorong 1 Geylang · Gantry 59",
+      "reference": "59",
+      "road_code": "UPK00W",
+      "lat": 1.313665,
+      "lng": 103.870612,
+      "published": "2026-09",
+      "source": "lta",
+      "group": "erp-group-8",
+      "ambiguous_reference": false
+    },
+    {
+      "id": "erp-45",
+      "kind": "erp",
+      "name": "PIE westbound before Eunos Link · Gantry 65",
+      "reference": "65",
+      "road_code": "PAE02K",
+      "lat": 1.328564,
+      "lng": 103.911632,
+      "published": "2026-09",
+      "source": "lta",
+      "group": "erp-group-35",
+      "ambiguous_reference": false
+    },
+    {
+      "id": "erp-46",
+      "kind": "erp",
+      "name": "New Bridge Road, South Bridge Road, Southbound Fullerton Road, and Southbound Bayfront Ave Gantries · Gantry 62",
+      "reference": "62",
+      "road_code": "SOB02T",
+      "lat": 1.28854,
+      "lng": 103.848962,
+      "published": "2026-09",
+      "source": "lta",
+      "group": "erp-group-6",
+      "ambiguous_reference": false
+    },
+    {
+      "id": "erp-47",
+      "kind": "erp",
+      "name": "ERP gantry 56 · TOP08A",
+      "reference": "56",
+      "road_code": "TOP08A",
+      "lat": 1.340825,
+      "lng": 103.853375,
+      "published": "2026-09",
+      "source": "lta",
+      "group": "erp-group-15",
+      "ambiguous_reference": true
+    },
+    {
+      "id": "erp-48",
+      "kind": "erp",
+      "name": "Shenton Way- Chinatown · Gantry 7",
+      "reference": "7",
+      "road_code": "TAP11Q",
+      "lat": 1.273002,
+      "lng": 103.843099,
+      "published": "2026-09",
+      "source": "lta",
+      "group": "erp-group-2",
+      "ambiguous_reference": false
+    },
+    {
+      "id": "erp-49",
+      "kind": "erp",
+      "name": "Shenton Way- Chinatown · Gantry 3",
+      "reference": "3",
+      "road_code": "EUS01A",
+      "lat": 1.280421,
+      "lng": 103.840066,
+      "published": "2026-09",
+      "source": "lta",
+      "group": "erp-group-2",
+      "ambiguous_reference": false
+    },
+    {
+      "id": "erp-50",
+      "kind": "erp",
+      "name": "New Bridge Road, South Bridge Road, Southbound Fullerton Road, and Southbound Bayfront Ave Gantries · Gantry 69",
+      "reference": "69",
+      "road_code": "BAA00S",
+      "lat": 1.28543,
+      "lng": 103.860884,
+      "published": "2026-09",
+      "source": "lta",
+      "group": "erp-group-6",
+      "ambiguous_reference": false
+    },
+    {
+      "id": "erp-51",
+      "kind": "erp",
+      "name": "ERP gantry 56 · TOP08A",
+      "reference": "56",
+      "road_code": "TOP08A",
+      "lat": 1.340921,
+      "lng": 103.853412,
+      "published": "2026-09",
+      "source": "lta",
+      "group": "erp-group-15",
+      "ambiguous_reference": true
+    },
+    {
+      "id": "erp-52",
+      "kind": "erp",
+      "name": "YMCA Gantry and Fort Canning Tunnel Gantry · Gantry 49",
+      "reference": "49",
+      "road_code": "FOL03L",
+      "lat": 1.297733,
+      "lng": 103.846393,
+      "published": "2026-09",
+      "source": "lta",
+      "group": "erp-group-4",
+      "ambiguous_reference": false
+    },
+    {
+      "id": "erp-53",
+      "kind": "erp",
+      "name": "Shenton Way- Chinatown · Gantry 29",
+      "reference": "29",
+      "road_code": "ZZ106A",
+      "lat": 1.274645,
+      "lng": 103.850071,
+      "published": "2026-09",
+      "source": "lta",
+      "group": "erp-group-2",
+      "ambiguous_reference": false
+    },
+    {
+      "id": "erp-54",
+      "kind": "erp",
+      "name": "MCE Westbound before exit to Central Boulevard and before exit to Maxwell Rd · Gantry 91",
+      "reference": "91",
+      "road_code": "ZZ106A",
+      "lat": 1.270654,
+      "lng": 103.856657,
+      "published": "2026-09",
+      "source": "lta",
+      "group": "erp-group-30",
+      "ambiguous_reference": false
+    },
+    {
+      "id": "erp-55",
+      "kind": "erp",
+      "name": "Handy Road Gantry · Gantry 48",
+      "reference": "48",
+      "road_code": "ORC00F",
+      "lat": 1.298737,
+      "lng": 103.848065,
+      "published": "2026-09",
+      "source": "lta",
+      "group": "erp-group-5",
+      "ambiguous_reference": false
+    },
+    {
+      "id": "erp-56",
+      "kind": "erp",
+      "name": "YMCA Gantry and Fort Canning Tunnel Gantry · Gantry 47",
+      "reference": "47",
+      "road_code": "ORC00F",
+      "lat": 1.298025,
+      "lng": 103.847993,
+      "published": "2026-09",
+      "source": "lta",
+      "group": "erp-group-4",
+      "ambiguous_reference": false
+    },
+    {
+      "id": "erp-57",
+      "kind": "erp",
+      "name": "MCE eastbound after entry from Maxwell Road, on slip road after Marina Boulevard · Gantry 93",
+      "reference": "93",
+      "road_code": "ZZ106A",
+      "lat": 1.271052,
+      "lng": 103.856496,
+      "published": "2026-09",
+      "source": "lta",
+      "group": "erp-group-31",
+      "ambiguous_reference": false
+    },
+    {
+      "id": "erp-58",
+      "kind": "erp",
+      "name": "MCE Westbound before exit to Central Boulevard and before exit to Maxwell Rd · Gantry 90",
+      "reference": "90",
+      "road_code": "ZZ106A",
+      "lat": 1.274991,
+      "lng": 103.867034,
+      "published": "2026-09",
+      "source": "lta",
+      "group": "erp-group-30",
+      "ambiguous_reference": false
+    },
+    {
+      "id": "erp-59",
+      "kind": "erp",
+      "name": "Bendemeer Road Southbound after Woodsville Interchange, Woodsville Tunnel · Gantry 40",
+      "reference": "40",
+      "road_code": "PAE02K",
+      "lat": 1.327247,
+      "lng": 103.868467,
+      "published": "2026-09",
+      "source": "lta",
+      "group": "erp-group-13",
+      "ambiguous_reference": false
+    },
+    {
+      "id": "erp-60",
+      "kind": "erp",
+      "name": "Kallang Bahru from PIE · Gantry 57",
+      "reference": "57",
+      "road_code": "KAB03N",
+      "lat": 1.321941,
+      "lng": 103.872836,
+      "published": "2026-09",
+      "source": "lta",
+      "group": "erp-group-12",
+      "ambiguous_reference": false
+    }
+  ],
+  "rates": {
+    "effective_from": "2026-11-23",
+    "effective_until": "2026-12-31",
+    "checked": "2026-12-02",
+    "source": "https://onemotoring.lta.gov.sg/content/onemotoring/home/driving/ERP/ERP.html",
+    "download": "https://datamall.lta.gov.sg/content/dam/datamall/datasets/Facts_Figures/Traffic_and_Trips/ERP%20Rates.zip",
+    "vehicle_factors": {
+      "motorcycle": 0.5,
+      "car": 1,
+      "heavy": 1.5,
+      "very-heavy": 2
+    },
+    "groups": [
+      {
+        "id": "erp-group-1",
+        "name": "Bugis-Marina Centre",
+        "gantries": [
+          "1",
+          "2",
+          "9",
+          "10",
+          "11",
+          "16",
+          "17",
+          "18",
+          "23"
+        ],
+        "periods": {
+          "weekday": [],
+          "saturday": []
+        }
+      },
+      {
+        "id": "erp-group-2",
+        "name": "Shenton Way- Chinatown",
+        "gantries": [
+          "3",
+          "5",
+          "6",
+          "7",
+          "19",
+          "20",
+          "24",
+          "25",
+          "28",
+          "29",
+          "72"
+        ],
+        "periods": {
+          "weekday": [],
+          "saturday": []
+        }
+      },
+      {
+        "id": "erp-group-3",
+        "name": "Orchard",
+        "gantries": [
+          "4",
+          "12",
+          "13",
+          "14",
+          "15",
+          "21",
+          "22",
+          "26",
+          "27"
+        ],
+        "periods": {
+          "weekday": [
+            {
+              "start": "11:00",
+              "end": "11:05",
+              "base": 0.5
+            },
+            {
+              "start": "11:05",
+              "end": "11:25",
+              "base": 1.0
+            },
+            {
+              "start": "11:25",
+              "end": "11:30",
+              "base": 1.0
+            },
+            {
+              "start": "11:30",
+              "end": "11:35",
+              "base": 1.0
+            },
+            {
+              "start": "11:35",
+              "end": "11:55",
+              "base": 1.0
+            },
+            {
+              "start": "11:55",
+              "end": "12:00",
+              "base": 1.0
+            },
+            {
+              "start": "12:00",
+              "end": "12:05",
+              "base": 1.0
+            },
+            {
+              "start": "12:05",
+              "end": "12:25",
+              "base": 1.0
+            },
+            {
+              "start": "12:25",
+              "end": "12:30",
+              "base": 1.0
+            },
+            {
+              "start": "12:30",
+              "end": "12:35",
+              "base": 1.0
+            },
+            {
+              "start": "12:35",
+              "end": "12:55",
+              "base": 1.0
+            },
+            {
+              "start": "12:55",
+              "end": "13:00",
+              "base": 1.0
+            },
+            {
+              "start": "13:00",
+              "end": "13:05",
+              "base": 1.0
+            },
+            {
+              "start": "13:05",
+              "end": "13:25",
+              "base": 1.0
+            },
+            {
+              "start": "13:25",
+              "end": "13:30",
+              "base": 1.0
+            },
+            {
+              "start": "13:30",
+              "end": "13:35",
+              "base": 1.0
+            },
+            {
+              "start": "13:35",
+              "end": "13:55",
+              "base": 1.0
+            },
+            {
+              "start": "13:55",
+              "end": "14:00",
+              "base": 1.0
+            },
+            {
+              "start": "14:00",
+              "end": "14:05",
+              "base": 1.0
+            },
+            {
+              "start": "14:05",
+              "end": "14:25",
+              "base": 1.0
+            },
+            {
+              "start": "14:25",
+              "end": "14:30",
+              "base": 1.0
+            },
+            {
+              "start": "14:30",
+              "end": "14:35",
+              "base": 1.0
+            },
+            {
+              "start": "14:35",
+              "end": "14:55",
+              "base": 1.0
+            },
+            {
+              "start": "14:55",
+              "end": "15:00",
+              "base": 1.0
+            },
+            {
+              "start": "15:00",
+              "end": "15:05",
+              "base": 1.0
+            },
+            {
+              "start": "15:05",
+              "end": "15:25",
+              "base": 1.0
+            },
+            {
+              "start": "15:25",
+              "end": "15:30",
+              "base": 1.0
+            },
+            {
+              "start": "15:30",
+              "end": "15:35",
+              "base": 1.0
+            },
+            {
+              "start": "15:35",
+              "end": "15:55",
+              "base": 1.0
+            },
+            {
+              "start": "15:55",
+              "end": "16:00",
+              "base": 1.0
+            },
+            {
+              "start": "16:00",
+              "end": "16:05",
+              "base": 1.0
+            },
+            {
+              "start": "16:05",
+              "end": "16:25",
+              "base": 1.0
+            },
+            {
+              "start": "16:25",
+              "end": "16:30",
+              "base": 1.0
+            },
+            {
+              "start": "16:30",
+              "end": "16:35",
+              "base": 1.0
+            },
+            {
+              "start": "16:35",
+              "end": "16:55",
+              "base": 1.0
+            },
+            {
+              "start": "16:55",
+              "end": "17:00",
+              "base": 1.0
+            },
+            {
+              "start": "17:00",
+              "end": "17:05",
+              "base": 1.0
+            },
+            {
+              "start": "17:05",
+              "end": "17:25",
+              "base": 1.0
+            },
+            {
+              "start": "17:25",
+              "end": "17:30",
+              "base": 1.0
+            },
+            {
+              "start": "17:30",
+              "end": "17:35",
+              "base": 1.0
+            },
+            {
+              "start": "17:35",
+              "end": "17:55",
+              "base": 1.0
+            },
+            {
+              "start": "17:55",
+              "end": "18:00",
+              "base": 1.0
+            },
+            {
+              "start": "18:00",
+              "end": "18:05",
+              "base": 1.0
+            },
+            {
+              "start": "18:05",
+              "end": "18:25",
+              "base": 1.0
+            },
+            {
+              "start": "18:25",
+              "end": "18:30",
+              "base": 1.0
+            },
+            {
+              "start": "18:30",
+              "end": "18:35",
+              "base": 1.0
+            },
+            {
+              "start": "18:35",
+              "end": "18:55",
+              "base": 1.0
+            },
+            {
+              "start": "18:55",
+              "end": "19:00",
+              "base": 0.5
+            }
+          ],
+          "saturday": []
+        }
+      },
+      {
+        "id": "erp-group-4",
+        "name": "YMCA Gantry and Fort Canning Tunnel Gantry",
+        "gantries": [
+          "47",
+          "49"
+        ],
+        "periods": {
+          "weekday": [
+            {
+              "start": "11:00",
+              "end": "11:05",
+              "base": 0.5
+            },
+            {
+              "start": "11:05",
+              "end": "11:25",
+              "base": 1.0
+            },
+            {
+              "start": "11:25",
+              "end": "11:30",
+              "base": 1.0
+            },
+            {
+              "start": "11:30",
+              "end": "11:35",
+              "base": 1.0
+            },
+            {
+              "start": "11:35",
+              "end": "11:55",
+              "base": 1.0
+            },
+            {
+              "start": "11:55",
+              "end": "12:00",
+              "base": 1.0
+            },
+            {
+              "start": "12:00",
+              "end": "12:05",
+              "base": 1.0
+            },
+            {
+              "start": "12:05",
+              "end": "12:25",
+              "base": 1.0
+            },
+            {
+              "start": "12:25",
+              "end": "12:30",
+              "base": 1.0
+            },
+            {
+              "start": "12:30",
+              "end": "12:35",
+              "base": 1.0
+            },
+            {
+              "start": "12:35",
+              "end": "12:55",
+              "base": 1.0
+            },
+            {
+              "start": "12:55",
+              "end": "13:00",
+              "base": 1.0
+            },
+            {
+              "start": "13:00",
+              "end": "13:05",
+              "base": 1.0
+            },
+            {
+              "start": "13:05",
+              "end": "13:25",
+              "base": 1.0
+            },
+            {
+              "start": "13:25",
+              "end": "13:30",
+              "base": 1.0
+            },
+            {
+              "start": "13:30",
+              "end": "13:35",
+              "base": 1.0
+            },
+            {
+              "start": "13:35",
+              "end": "13:55",
+              "base": 1.0
+            },
+            {
+              "start": "13:55",
+              "end": "14:00",
+              "base": 1.0
+            },
+            {
+              "start": "14:00",
+              "end": "14:05",
+              "base": 1.0
+            },
+            {
+              "start": "14:05",
+              "end": "14:25",
+              "base": 1.0
+            },
+            {
+              "start": "14:25",
+              "end": "14:30",
+              "base": 1.0
+            },
+            {
+              "start": "14:30",
+              "end": "14:35",
+              "base": 1.0
+            },
+            {
+              "start": "14:35",
+              "end": "14:55",
+              "base": 1.0
+            },
+            {
+              "start": "14:55",
+              "end": "15:00",
+              "base": 1.0
+            },
+            {
+              "start": "15:00",
+              "end": "15:05",
+              "base": 1.0
+            },
+            {
+              "start": "15:05",
+              "end": "15:25",
+              "base": 1.0
+            },
+            {
+              "start": "15:25",
+              "end": "15:30",
+              "base": 1.0
+            },
+            {
+              "start": "15:30",
+              "end": "15:35",
+              "base": 1.0
+            },
+            {
+              "start": "15:35",
+              "end": "15:55",
+              "base": 1.0
+            },
+            {
+              "start": "15:55",
+              "end": "16:00",
+              "base": 1.0
+            },
+            {
+              "start": "16:00",
+              "end": "16:05",
+              "base": 1.0
+            },
+            {
+              "start": "16:05",
+              "end": "16:25",
+              "base": 1.0
+            },
+            {
+              "start": "16:25",
+              "end": "16:30",
+              "base": 1.0
+            },
+            {
+              "start": "16:30",
+              "end": "16:35",
+              "base": 1.0
+            },
+            {
+              "start": "16:35",
+              "end": "16:55",
+              "base": 1.0
+            },
+            {
+              "start": "16:55",
+              "end": "17:00",
+              "base": 1.0
+            },
+            {
+              "start": "17:00",
+              "end": "17:05",
+              "base": 1.0
+            },
+            {
+              "start": "17:05",
+              "end": "17:25",
+              "base": 1.0
+            },
+            {
+              "start": "17:25",
+              "end": "17:30",
+              "base": 1.0
+            },
+            {
+              "start": "17:30",
+              "end": "17:35",
+              "base": 1.0
+            },
+            {
+              "start": "17:35",
+              "end": "17:55",
+              "base": 1.0
+            },
+            {
+              "start": "17:55",
+              "end": "18:00",
+              "base": 1.0
+            },
+            {
+              "start": "18:00",
+              "end": "18:05",
+              "base": 1.0
+            },
+            {
+              "start": "18:05",
+              "end": "18:25",
+              "base": 1.0
+            },
+            {
+              "start": "18:25",
+              "end": "18:30",
+              "base": 1.0
+            },
+            {
+              "start": "18:30",
+              "end": "18:35",
+              "base": 1.0
+            },
+            {
+              "start": "18:35",
+              "end": "18:55",
+              "base": 1.0
+            },
+            {
+              "start": "18:55",
+              "end": "19:00",
+              "base": 0.5
+            }
+          ],
+          "saturday": []
+        }
+      },
+      {
+        "id": "erp-group-5",
+        "name": "Handy Road Gantry",
+        "gantries": [
+          "48"
+        ],
+        "periods": {
+          "weekday": [],
+          "saturday": []
+        }
+      },
+      {
+        "id": "erp-group-6",
+        "name": "New Bridge Road, South Bridge Road, Southbound Fullerton Road, and Southbound Bayfront Ave Gantries",
+        "gantries": [
+          "61",
+          "62",
+          "64",
+          "69"
+        ],
+        "periods": {
+          "weekday": [],
+          "saturday": []
+        }
+      },
+      {
+        "id": "erp-group-7",
+        "name": "Eu Tong Sen St at Central, Northbound Fullerton Road, and Northbound Bayfront Ave Gantries",
+        "gantries": [
+          "60",
+          "63",
+          "66"
+        ],
+        "periods": {
+          "weekday": [],
+          "saturday": []
+        }
+      },
+      {
+        "id": "erp-group-8",
+        "name": "Upper Boon Keng Road near Lorong 1 Geylang",
+        "gantries": [
+          "59"
+        ],
+        "periods": {
+          "weekday": [],
+          "saturday": []
+        }
+      },
+      {
+        "id": "erp-group-9",
+        "name": "Dunearn Road eastbound after Dunkirk Avenue",
+        "gantries": [
+          "43",
+          "44"
+        ],
+        "periods": {
+          "weekday": [],
+          "saturday": []
+        }
+      },
+      {
+        "id": "erp-group-10",
+        "name": "Geylang Bahru westbound after Geylang Bahru Terrace",
+        "gantries": [
+          "58"
+        ],
+        "periods": {
+          "weekday": [],
+          "saturday": []
+        }
+      },
+      {
+        "id": "erp-group-11",
+        "name": "Geylang Road westbound before Kallang River",
+        "gantries": [
+          "70"
+        ],
+        "periods": {
+          "weekday": [],
+          "saturday": []
+        }
+      },
+      {
+        "id": "erp-group-12",
+        "name": "Kallang Bahru from PIE",
+        "gantries": [
+          "57"
+        ],
+        "periods": {
+          "weekday": [],
+          "saturday": []
+        }
+      },
+      {
+        "id": "erp-group-13",
+        "name": "Bendemeer Road Southbound after Woodsville Interchange, Woodsville Tunnel",
+        "gantries": [
+          "40",
+          "71"
+        ],
+        "periods": {
+          "weekday": [],
+          "saturday": []
+        }
+      },
+      {
+        "id": "erp-group-14",
+        "name": "Thomson Road southbound after Toa Payoh Rise",
+        "gantries": [
+          "39"
+        ],
+        "periods": {
+          "weekday": [],
+          "saturday": []
+        }
+      },
+      {
+        "id": "erp-group-15",
+        "name": "Lorong 6 Toa Payoh from Braddell Road",
+        "gantries": [
+          "56"
+        ],
+        "periods": {
+          "weekday": [],
+          "saturday": []
+        }
+      },
+      {
+        "id": "erp-group-16",
+        "name": "Upper Bt Timah Road southbound after Hume Ave",
+        "gantries": [
+          "55"
+        ],
+        "periods": {
+          "weekday": [],
+          "saturday": []
+        }
+      },
+      {
+        "id": "erp-group-17",
+        "name": "AYE between Portsdown Road and Alexandra Road",
+        "gantries": [
+          "36"
+        ],
+        "periods": {
+          "weekday": [
+            {
+              "start": "08:00",
+              "end": "08:05",
+              "base": 0.5
+            },
+            {
+              "start": "08:05",
+              "end": "08:25",
+              "base": 1.0
+            },
+            {
+              "start": "08:25",
+              "end": "08:30",
+              "base": 1.0
+            },
+            {
+              "start": "08:30",
+              "end": "08:35",
+              "base": 1.5
+            },
+            {
+              "start": "08:35",
+              "end": "08:55",
+              "base": 2.0
+            },
+            {
+              "start": "08:55",
+              "end": "09:00",
+              "base": 1.0
+            }
+          ],
+          "saturday": []
+        }
+      },
+      {
+        "id": "erp-group-18",
+        "name": "Citybound AYE Set of 3 gantries - After Jurong Town Hall, Clementi Avenue 6 into AYE, Clementi Avenue 2 into AYE",
+        "gantries": [
+          "52",
+          "53",
+          "74"
+        ],
+        "periods": {
+          "weekday": [
+            {
+              "start": "07:00",
+              "end": "07:05",
+              "base": 0.5
+            },
+            {
+              "start": "07:05",
+              "end": "07:25",
+              "base": 1.0
+            },
+            {
+              "start": "07:25",
+              "end": "07:30",
+              "base": 1.0
+            },
+            {
+              "start": "07:30",
+              "end": "07:35",
+              "base": 2.5
+            },
+            {
+              "start": "07:35",
+              "end": "07:55",
+              "base": 4.0
+            },
+            {
+              "start": "07:55",
+              "end": "08:00",
+              "base": 3.0
+            },
+            {
+              "start": "08:00",
+              "end": "08:05",
+              "base": 2.0
+            },
+            {
+              "start": "08:05",
+              "end": "08:25",
+              "base": 2.0
+            },
+            {
+              "start": "08:25",
+              "end": "08:30",
+              "base": 2.0
+            },
+            {
+              "start": "08:30",
+              "end": "08:35",
+              "base": 2.5
+            },
+            {
+              "start": "08:35",
+              "end": "08:55",
+              "base": 3.0
+            },
+            {
+              "start": "08:55",
+              "end": "09:00",
+              "base": 2.5
+            },
+            {
+              "start": "09:00",
+              "end": "09:05",
+              "base": 2.0
+            },
+            {
+              "start": "09:05",
+              "end": "09:25",
+              "base": 2.0
+            },
+            {
+              "start": "09:25",
+              "end": "09:30",
+              "base": 1.5
+            },
+            {
+              "start": "09:30",
+              "end": "09:35",
+              "base": 1.0
+            },
+            {
+              "start": "09:35",
+              "end": "09:55",
+              "base": 1.0
+            },
+            {
+              "start": "09:55",
+              "end": "10:00",
+              "base": 0.5
+            },
+            {
+              "start": "17:30",
+              "end": "17:35",
+              "base": 1.5
+            },
+            {
+              "start": "17:35",
+              "end": "17:55",
+              "base": 3.0
+            },
+            {
+              "start": "17:55",
+              "end": "18:00",
+              "base": 2.0
+            },
+            {
+              "start": "18:00",
+              "end": "18:05",
+              "base": 1.0
+            },
+            {
+              "start": "18:05",
+              "end": "18:25",
+              "base": 1.0
+            },
+            {
+              "start": "18:25",
+              "end": "18:30",
+              "base": 0.5
+            }
+          ],
+          "saturday": []
+        }
+      },
+      {
+        "id": "erp-group-19",
+        "name": "Tuasbound AYE - After North Buona Vista",
+        "gantries": [
+          "41"
+        ],
+        "periods": {
+          "weekday": [
+            {
+              "start": "17:00",
+              "end": "17:05",
+              "base": 0.5
+            },
+            {
+              "start": "17:05",
+              "end": "17:25",
+              "base": 1.0
+            },
+            {
+              "start": "17:25",
+              "end": "17:30",
+              "base": 1.0
+            },
+            {
+              "start": "17:30",
+              "end": "17:35",
+              "base": 2.0
+            },
+            {
+              "start": "17:35",
+              "end": "17:55",
+              "base": 3.0
+            },
+            {
+              "start": "17:55",
+              "end": "18:00",
+              "base": 2.5
+            },
+            {
+              "start": "18:00",
+              "end": "18:05",
+              "base": 2.0
+            },
+            {
+              "start": "18:05",
+              "end": "18:25",
+              "base": 2.0
+            },
+            {
+              "start": "18:25",
+              "end": "18:30",
+              "base": 2.0
+            },
+            {
+              "start": "18:30",
+              "end": "18:35",
+              "base": 2.5
+            },
+            {
+              "start": "18:35",
+              "end": "18:55",
+              "base": 3.0
+            },
+            {
+              "start": "18:55",
+              "end": "19:00",
+              "base": 2.0
+            },
+            {
+              "start": "19:00",
+              "end": "19:05",
+              "base": 1.0
+            },
+            {
+              "start": "19:05",
+              "end": "19:25",
+              "base": 1.0
+            },
+            {
+              "start": "19:25",
+              "end": "19:30",
+              "base": 0.5
+            }
+          ],
+          "saturday": []
+        }
+      },
+      {
+        "id": "erp-group-20",
+        "name": "BKE between Dairy Farm Road and PIE",
+        "gantries": [
+          "54"
+        ],
+        "periods": {
+          "weekday": [],
+          "saturday": []
+        }
+      },
+      {
+        "id": "erp-group-21",
+        "name": "CTE after Braddell Road, Serangoon Road, and Balestier slip road",
+        "gantries": [
+          "31",
+          "33",
+          "34"
+        ],
+        "periods": {
+          "weekday": [
+            {
+              "start": "07:30",
+              "end": "07:35",
+              "base": 0.5
+            },
+            {
+              "start": "07:35",
+              "end": "07:55",
+              "base": 1.0
+            },
+            {
+              "start": "07:55",
+              "end": "08:00",
+              "base": 1.0
+            },
+            {
+              "start": "08:00",
+              "end": "08:05",
+              "base": 2.0
+            },
+            {
+              "start": "08:05",
+              "end": "08:25",
+              "base": 3.0
+            },
+            {
+              "start": "08:25",
+              "end": "08:30",
+              "base": 3.0
+            },
+            {
+              "start": "08:30",
+              "end": "08:35",
+              "base": 3.5
+            },
+            {
+              "start": "08:35",
+              "end": "08:55",
+              "base": 4.0
+            },
+            {
+              "start": "08:55",
+              "end": "09:00",
+              "base": 3.5
+            },
+            {
+              "start": "09:00",
+              "end": "09:05",
+              "base": 3.0
+            },
+            {
+              "start": "09:05",
+              "end": "09:25",
+              "base": 3.0
+            },
+            {
+              "start": "09:25",
+              "end": "09:30",
+              "base": 2.5
+            },
+            {
+              "start": "09:30",
+              "end": "09:35",
+              "base": 2.0
+            },
+            {
+              "start": "09:35",
+              "end": "09:55",
+              "base": 2.0
+            },
+            {
+              "start": "09:55",
+              "end": "10:00",
+              "base": 1.0
+            }
+          ],
+          "saturday": []
+        }
+      },
+      {
+        "id": "erp-group-22",
+        "name": "CTE slip road to PIE (Changi) / Serangoon Road",
+        "gantries": [
+          "68"
+        ],
+        "periods": {
+          "weekday": [
+            {
+              "start": "07:30",
+              "end": "07:35",
+              "base": 0.5
+            },
+            {
+              "start": "07:35",
+              "end": "07:55",
+              "base": 1.0
+            },
+            {
+              "start": "07:55",
+              "end": "08:00",
+              "base": 1.0
+            },
+            {
+              "start": "08:00",
+              "end": "08:05",
+              "base": 2.0
+            },
+            {
+              "start": "08:05",
+              "end": "08:25",
+              "base": 3.0
+            },
+            {
+              "start": "08:25",
+              "end": "08:30",
+              "base": 3.0
+            },
+            {
+              "start": "08:30",
+              "end": "08:35",
+              "base": 4.0
+            },
+            {
+              "start": "08:35",
+              "end": "08:55",
+              "base": 5.0
+            },
+            {
+              "start": "08:55",
+              "end": "09:00",
+              "base": 4.5
+            },
+            {
+              "start": "09:00",
+              "end": "09:05",
+              "base": 4.0
+            },
+            {
+              "start": "09:05",
+              "end": "09:25",
+              "base": 4.0
+            },
+            {
+              "start": "09:25",
+              "end": "09:30",
+              "base": 3.5
+            },
+            {
+              "start": "09:30",
+              "end": "09:35",
+              "base": 3.0
+            },
+            {
+              "start": "09:35",
+              "end": "09:55",
+              "base": 3.0
+            },
+            {
+              "start": "09:55",
+              "end": "10:00",
+              "base": 1.5
+            }
+          ],
+          "saturday": []
+        }
+      },
+      {
+        "id": "erp-group-23",
+        "name": "CTE between Ang Mo Kio Ave 1 and Braddell Road",
+        "gantries": [
+          "35"
+        ],
+        "periods": {
+          "weekday": [
+            {
+              "start": "07:00",
+              "end": "07:05",
+              "base": 0.5
+            },
+            {
+              "start": "07:05",
+              "end": "07:25",
+              "base": 1.0
+            },
+            {
+              "start": "07:25",
+              "end": "07:30",
+              "base": 1.0
+            },
+            {
+              "start": "07:30",
+              "end": "07:35",
+              "base": 1.0
+            },
+            {
+              "start": "07:35",
+              "end": "07:55",
+              "base": 1.0
+            },
+            {
+              "start": "07:55",
+              "end": "08:00",
+              "base": 1.0
+            },
+            {
+              "start": "08:00",
+              "end": "08:05",
+              "base": 2.0
+            },
+            {
+              "start": "08:05",
+              "end": "08:25",
+              "base": 3.0
+            },
+            {
+              "start": "08:25",
+              "end": "08:30",
+              "base": 3.0
+            },
+            {
+              "start": "08:30",
+              "end": "08:35",
+              "base": 3.0
+            },
+            {
+              "start": "08:35",
+              "end": "08:55",
+              "base": 3.0
+            },
+            {
+              "start": "08:55",
+              "end": "09:00",
+              "base": 3.0
+            },
+            {
+              "start": "09:00",
+              "end": "09:05",
+              "base": 3.0
+            },
+            {
+              "start": "09:05",
+              "end": "09:25",
+              "base": 3.0
+            },
+            {
+              "start": "09:25",
+              "end": "09:30",
+              "base": 2.0
+            },
+            {
+              "start": "09:30",
+              "end": "09:35",
+              "base": 1.0
+            },
+            {
+              "start": "09:35",
+              "end": "09:55",
+              "base": 1.0
+            },
+            {
+              "start": "09:55",
+              "end": "10:00",
+              "base": 0.5
+            }
+          ],
+          "saturday": []
+        }
+      },
+      {
+        "id": "erp-group-24",
+        "name": "CTE northbound between PIE and Braddell Road, PIE to CTE northbound before Braddell Road",
+        "gantries": [
+          "46",
+          "67"
+        ],
+        "periods": {
+          "weekday": [
+            {
+              "start": "17:30",
+              "end": "17:35",
+              "base": 2.0
+            },
+            {
+              "start": "17:35",
+              "end": "17:55",
+              "base": 4.0
+            },
+            {
+              "start": "17:55",
+              "end": "18:00",
+              "base": 3.5
+            },
+            {
+              "start": "18:00",
+              "end": "18:05",
+              "base": 3.0
+            },
+            {
+              "start": "18:05",
+              "end": "18:25",
+              "base": 3.0
+            },
+            {
+              "start": "18:25",
+              "end": "18:30",
+              "base": 3.0
+            },
+            {
+              "start": "18:30",
+              "end": "18:35",
+              "base": 3.0
+            },
+            {
+              "start": "18:35",
+              "end": "18:55",
+              "base": 3.0
+            },
+            {
+              "start": "18:55",
+              "end": "19:00",
+              "base": 2.5
+            },
+            {
+              "start": "19:00",
+              "end": "19:05",
+              "base": 2.0
+            },
+            {
+              "start": "19:05",
+              "end": "19:25",
+              "base": 2.0
+            },
+            {
+              "start": "19:25",
+              "end": "19:30",
+              "base": 1.0
+            }
+          ],
+          "saturday": []
+        }
+      },
+      {
+        "id": "erp-group-25",
+        "name": "CTE northbound between Jalan Bahagia and PIE",
+        "gantries": [
+          "51"
+        ],
+        "periods": {
+          "weekday": [
+            {
+              "start": "17:30",
+              "end": "17:35",
+              "base": 0.5
+            },
+            {
+              "start": "17:35",
+              "end": "17:55",
+              "base": 1.0
+            },
+            {
+              "start": "17:55",
+              "end": "18:00",
+              "base": 0.5
+            }
+          ],
+          "saturday": []
+        }
+      },
+      {
+        "id": "erp-group-26",
+        "name": "ECP (City)",
+        "gantries": [
+          "30"
+        ],
+        "periods": {
+          "weekday": [],
+          "saturday": []
+        }
+      },
+      {
+        "id": "erp-group-27",
+        "name": "ECP Eastbound before KPE",
+        "gantries": [
+          "73"
+        ],
+        "periods": {
+          "weekday": [],
+          "saturday": []
+        }
+      },
+      {
+        "id": "erp-group-28",
+        "name": "KPE slip road into citybound ECP",
+        "gantries": [
+          "80"
+        ],
+        "periods": {
+          "weekday": [],
+          "saturday": []
+        }
+      },
+      {
+        "id": "erp-group-29",
+        "name": "KPE southbound after Defu Flyover",
+        "gantries": [
+          "50"
+        ],
+        "periods": {
+          "weekday": [
+            {
+              "start": "07:30",
+              "end": "07:35",
+              "base": 1.5
+            },
+            {
+              "start": "07:35",
+              "end": "07:55",
+              "base": 3.0
+            },
+            {
+              "start": "07:55",
+              "end": "08:00",
+              "base": 3.0
+            },
+            {
+              "start": "08:00",
+              "end": "08:05",
+              "base": 3.5
+            },
+            {
+              "start": "08:05",
+              "end": "08:25",
+              "base": 4.0
+            },
+            {
+              "start": "08:25",
+              "end": "08:30",
+              "base": 4.0
+            },
+            {
+              "start": "08:30",
+              "end": "08:35",
+              "base": 4.5
+            },
+            {
+              "start": "08:35",
+              "end": "08:55",
+              "base": 5.0
+            },
+            {
+              "start": "08:55",
+              "end": "09:00",
+              "base": 3.0
+            },
+            {
+              "start": "09:00",
+              "end": "09:05",
+              "base": 1.0
+            },
+            {
+              "start": "09:05",
+              "end": "09:25",
+              "base": 1.0
+            },
+            {
+              "start": "09:25",
+              "end": "09:30",
+              "base": 0.5
+            }
+          ],
+          "saturday": []
+        }
+      },
+      {
+        "id": "erp-group-30",
+        "name": "MCE Westbound before exit to Central Boulevard and before exit to Maxwell Rd",
+        "gantries": [
+          "90",
+          "91"
+        ],
+        "periods": {
+          "weekday": [],
+          "saturday": []
+        }
+      },
+      {
+        "id": "erp-group-31",
+        "name": "MCE eastbound after entry from Maxwell Road, on slip road after Marina Boulevard",
+        "gantries": [
+          "92",
+          "93"
+        ],
+        "periods": {
+          "weekday": [],
+          "saturday": []
+        }
+      },
+      {
+        "id": "erp-group-32",
+        "name": "PIE after Kallang Bahru exit, PIE Slip Road into Bendeemer Rd",
+        "gantries": [
+          "32",
+          "45"
+        ],
+        "periods": {
+          "weekday": [
+            {
+              "start": "07:30",
+              "end": "07:35",
+              "base": 0.5
+            },
+            {
+              "start": "07:35",
+              "end": "07:55",
+              "base": 1.0
+            },
+            {
+              "start": "07:55",
+              "end": "08:00",
+              "base": 1.0
+            },
+            {
+              "start": "08:00",
+              "end": "08:05",
+              "base": 1.5
+            },
+            {
+              "start": "08:05",
+              "end": "08:25",
+              "base": 2.0
+            },
+            {
+              "start": "08:25",
+              "end": "08:30",
+              "base": 2.0
+            },
+            {
+              "start": "08:30",
+              "end": "08:35",
+              "base": 3.0
+            },
+            {
+              "start": "08:35",
+              "end": "08:55",
+              "base": 4.0
+            },
+            {
+              "start": "08:55",
+              "end": "09:00",
+              "base": 3.0
+            },
+            {
+              "start": "09:00",
+              "end": "09:05",
+              "base": 2.0
+            },
+            {
+              "start": "09:05",
+              "end": "09:25",
+              "base": 2.0
+            },
+            {
+              "start": "09:25",
+              "end": "09:30",
+              "base": 1.5
+            },
+            {
+              "start": "09:30",
+              "end": "09:35",
+              "base": 1.0
+            },
+            {
+              "start": "09:35",
+              "end": "09:55",
+              "base": 1.0
+            },
+            {
+              "start": "09:55",
+              "end": "10:00",
+              "base": 0.5
+            }
+          ],
+          "saturday": []
+        }
+      },
+      {
+        "id": "erp-group-33",
+        "name": "PIE eastbound after Adam Road and Mount Pleasant slip road into the eastbound PIE",
+        "gantries": [
+          "37",
+          "38"
+        ],
+        "periods": {
+          "weekday": [
+            {
+              "start": "07:30",
+              "end": "07:35",
+              "base": 1.0
+            },
+            {
+              "start": "07:35",
+              "end": "07:55",
+              "base": 2.0
+            },
+            {
+              "start": "07:55",
+              "end": "08:00",
+              "base": 1.5
+            },
+            {
+              "start": "08:00",
+              "end": "08:05",
+              "base": 1.0
+            },
+            {
+              "start": "08:05",
+              "end": "08:25",
+              "base": 1.0
+            },
+            {
+              "start": "08:25",
+              "end": "08:30",
+              "base": 1.0
+            },
+            {
+              "start": "08:30",
+              "end": "08:35",
+              "base": 1.0
+            },
+            {
+              "start": "08:35",
+              "end": "08:55",
+              "base": 1.0
+            },
+            {
+              "start": "08:55",
+              "end": "09:00",
+              "base": 0.5
+            }
+          ],
+          "saturday": []
+        }
+      },
+      {
+        "id": "erp-group-34",
+        "name": "PIE slip road into CTE",
+        "gantries": [
+          "42"
+        ],
+        "periods": {
+          "weekday": [
+            {
+              "start": "07:30",
+              "end": "07:35",
+              "base": 0.5
+            },
+            {
+              "start": "07:35",
+              "end": "07:55",
+              "base": 1.0
+            },
+            {
+              "start": "07:55",
+              "end": "08:00",
+              "base": 1.0
+            },
+            {
+              "start": "08:00",
+              "end": "08:05",
+              "base": 2.0
+            },
+            {
+              "start": "08:05",
+              "end": "08:25",
+              "base": 3.0
+            },
+            {
+              "start": "08:25",
+              "end": "08:30",
+              "base": 3.0
+            },
+            {
+              "start": "08:30",
+              "end": "08:35",
+              "base": 3.5
+            },
+            {
+              "start": "08:35",
+              "end": "08:55",
+              "base": 4.0
+            },
+            {
+              "start": "08:55",
+              "end": "09:00",
+              "base": 3.5
+            },
+            {
+              "start": "09:00",
+              "end": "09:05",
+              "base": 3.0
+            },
+            {
+              "start": "09:05",
+              "end": "09:25",
+              "base": 3.0
+            },
+            {
+              "start": "09:25",
+              "end": "09:30",
+              "base": 2.5
+            },
+            {
+              "start": "09:30",
+              "end": "09:35",
+              "base": 2.0
+            },
+            {
+              "start": "09:35",
+              "end": "09:55",
+              "base": 2.0
+            },
+            {
+              "start": "09:55",
+              "end": "10:00",
+              "base": 1.0
+            }
+          ],
+          "saturday": []
+        }
+      },
+      {
+        "id": "erp-group-35",
+        "name": "PIE westbound before Eunos Link",
+        "gantries": [
+          "65"
+        ],
+        "periods": {
+          "weekday": [
+            {
+              "start": "08:00",
+              "end": "08:05",
+              "base": 0.5
+            },
+            {
+              "start": "08:05",
+              "end": "08:25",
+              "base": 1.0
+            },
+            {
+              "start": "08:25",
+              "end": "08:30",
+              "base": 1.0
+            },
+            {
+              "start": "08:30",
+              "end": "08:35",
+              "base": 1.5
+            },
+            {
+              "start": "08:35",
+              "end": "08:55",
+              "base": 2.0
+            },
+            {
+              "start": "08:55",
+              "end": "09:00",
+              "base": 1.5
+            },
+            {
+              "start": "09:00",
+              "end": "09:05",
+              "base": 1.0
+            },
+            {
+              "start": "09:05",
+              "end": "09:25",
+              "base": 1.0
+            },
+            {
+              "start": "09:25",
+              "end": "09:30",
+              "base": 0.5
+            }
+          ],
+          "saturday": []
+        }
+      }
+    ]
+  }
+}
