@@ -42,8 +42,8 @@
     return filtered;
   }
   function popup(item) {
-    const box = node('div');
-    box.append(node('strong', item.name), node('p', kinds[item.kind]),
+    const box = node('div', '', 'road-popup-body');
+    box.append(node('p', kinds[item.kind], 'road-popup-kind'), node('strong', item.name),
       node('p', 'Source published ' + item.published + ' · checked ' + data.checked),
       link('Official source', data.sources[item.source].url));
     if (item.kind === 'erp') {
@@ -65,7 +65,19 @@
         radius: item.kind === 'erp' ? 7 : 6, weight: 2,
         color: item.kind === 'erp' ? '#0e7490' : '#7e22ce',
         fillColor: item.kind === 'erp' ? '#67e8f9' : '#e9d5ff', fillOpacity: 0.9
-      }).addTo(layer).bindPopup(popup(item));
+      }).addTo(layer).bindPopup(popup(item), {
+        className: 'road-popup', minWidth: 120,
+        maxWidth: Math.max(120, Math.min(300, leafletMap.getSize().x - 96)),
+        maxHeight: Math.max(100, Math.min(280, leafletMap.getSize().y - 100)),
+        autoPanPadding: [24, 24], keepInView: true
+      });
+      marker.on('popupopen', () => {
+        leafletMap.getContainer().classList.add('road-popup-open');
+        marker.closeTooltip();
+      });
+      marker.on('popupclose', () => {
+        leafletMap.getContainer().classList.remove('road-popup-open');
+      });
       marker.bindTooltip(node('span', kinds[item.kind] + ' · ' + item.name));
       markers.set(item.id, marker);
     }
