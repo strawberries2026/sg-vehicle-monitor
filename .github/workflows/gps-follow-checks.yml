@@ -37,7 +37,7 @@ jobs:
             "followMap=true",
             "if(followMap)map.setView",
             "followButton.setAttribute('aria-pressed'",
-            "sec>120",
+            "now - latestWatchTime > 120000",
             "line.setLatLngs(segments)",
             "accuracy>100",
             "segments.push([])",
