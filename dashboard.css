@@ -131,3 +131,19 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
+
+#locate[data-state="pending"] {
+  background: #285a7d;
+  color: #fff;
+  cursor: progress;
+}
+
+#locate[data-state="success"] {
+  background: #20574f;
+  color: #b4ffe8;
+}
+
+#locate[data-state="error"] {
+  background: #583d29;
+  color: #ffe0ab;
+}

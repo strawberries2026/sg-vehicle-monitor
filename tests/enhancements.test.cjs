@@ -15,6 +15,7 @@ class Element {
  replaceChildren(...items){this.children=items;}
  setAttribute(key,value){this.attrs[key]=value;}
  getAttribute(key){return this.attrs[key] || null;}
+ removeAttribute(key){delete this.attrs[key];}
  focus(){}
 }
 function harness(storageFails=false){
@@ -164,10 +165,12 @@ test('Missing map library keeps navigation available and offers a working retry'
 test('GPS controls, map retry and traffic retry use their existing services', async () => {
  const h = harness();
  const calls = {locate: 0, watch: 0, redraw: 0, traffic: 0};
- const layer = () => new Proxy({}, {get: (_, key) => key === 'redraw' ? () => calls.redraw++ : layer});
- h.context.L = {map: layer, tileLayer: layer, polyline: layer, layerGroup: layer, control: () => ({addTo(){}})};
+ const layer = () => new Proxy({redraw: () => calls.redraw++, getZoom: () => 11}, {get: (object, key) => object[key] ?? layer});
+ h.context.L = {map: layer, tileLayer: layer, polyline: layer, layerGroup: layer, marker: layer, circle: layer, control: () => ({addTo(){}})};
+ let locateSuccess;
+ let locateError;
  h.context.navigator.geolocation = {
-  getCurrentPosition() { calls.locate++; },
+  getCurrentPosition(success, error) { calls.locate++; locateSuccess = success; locateError = error; },
   watchPosition() { calls.watch++; return 14; },
   clearWatch(id) { calls.stopped = id; },
  };
@@ -183,7 +186,21 @@ test('GPS controls, map retry and traffic retry use their existing services', as
  h.run('app.js');
  await flush();
  assert.equal(h.get('incident-health').dataset.state, 'unavailable');
- await h.get('locate').fire('click');
+ const locate = h.get('locate');
+ await locate.fire('click');
+ assert.equal(locate.textContent, 'Locating…');
+ assert.equal(locate.dataset.state, 'pending');
+ assert.equal(locate.getAttribute('aria-disabled'), 'true');
+ await locate.fire('click');
+ locateError({message: 'Permission denied'});
+ assert.equal(locate.textContent, 'Retry location');
+ assert.equal(locate.dataset.state, 'error');
+ assert.equal(locate.getAttribute('aria-disabled'), null);
+ await locate.fire('click');
+ locateSuccess({timestamp: Date.now(), coords: {latitude: 1.35, longitude: 103.8, accuracy: 12}});
+ assert.equal(locate.textContent, 'Locate again');
+ assert.equal(locate.dataset.state, 'success');
+ assert.equal(locate.getAttribute('aria-disabled'), null);
  await h.get('watch').fire('click');
  await h.get('watch').fire('click');
  assert.equal(h.get('gps').textContent, 'Waiting for signal');
@@ -195,7 +212,7 @@ test('GPS controls, map retry and traffic retry use their existing services', as
  requestFails = false;
  await Promise.all([h.get('retry-traffic').fire('click'), h.get('retry-traffic').fire('click')]);
  await flush();
- assert.deepEqual(calls, {locate: 1, watch: 1, redraw: 1, traffic: 4, stopped: 14});
+ assert.deepEqual(calls, {locate: 2, watch: 1, redraw: 1, traffic: 4, stopped: 14});
  assert.equal(h.get('incident-health').dataset.state, 'current');
  assert.equal(h.get('traffic-refresh-status').textContent, 'Traffic snapshots checked.');
 });
