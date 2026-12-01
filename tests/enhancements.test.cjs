@@ -7,7 +7,7 @@ const read = name => fs.readFileSync(path.join(__dirname, '..', name), 'utf8');
 class Element {
  constructor(){this.value='';this.textContent='';this.children=[];this.events={};this.attrs={};this.hidden=false;this.disabled=false;this.checked=false;this.classList={toggle(){}};this.style={};this.dataset={};}
  addEventListener(event, fn){(this.events[event] ||= []).push(fn);}
- async fire(event){await this['on'+event]?.({target:this});for(const fn of this.events[event] || []) await fn({target:this});}
+ async fire(event){await this['on'+event]?.({target:this});for(const fn of this.events[event] || []) await fn({target:this,preventDefault(){}});}
  append(...items){this.children.push(...items);}
  before(){}
  insertAdjacentElement(_, node){this.adjacent = node;}
@@ -170,7 +170,13 @@ test('GPS controls, map retry and traffic retry use their existing services', as
  h.context.L = {
   map: layer, tileLayer: layer, polyline: layer, layerGroup: layer, circle: layer, control: () => ({addTo(){}}),
   divIcon: options => options,
-  marker: (point, options) => { deviceMarker = {point, ...options}; return layer(); },
+  marker: (point, options) => {
+   deviceMarker = {point, ...options};
+   const marker = layer();
+   marker.addTo = marker.bindPopup = () => marker;
+   marker.setIcon = icon => { deviceMarker.icon = icon; };
+   return marker;
+  },
  };
  let locateSuccess;
  let locateError;
@@ -197,7 +203,8 @@ test('GPS controls, map retry and traffic retry use their existing services', as
  assert.equal(locate.dataset.state, 'pending');
  assert.equal(locate.getAttribute('aria-disabled'), 'true');
  await locate.fire('click');
- locateError({message: 'Permission denied'});
+ locateError({code: 1, message: 'Permission denied'});
+ assert.match(h.get('status').textContent, /Location permission denied.*No location fix yet/);
  assert.equal(locate.textContent, 'Retry location');
  assert.equal(locate.dataset.state, 'error');
  assert.equal(locate.getAttribute('aria-disabled'), null);
@@ -207,7 +214,16 @@ test('GPS controls, map retry and traffic retry use their existing services', as
  assert.equal(locate.dataset.state, 'success');
  assert.equal(deviceMarker.title, 'Your device position');
  assert.equal(deviceMarker.icon.className, 'device-location-marker');
- assert.match(deviceMarker.icon.html, />DS</);
+ assert.equal(deviceMarker.icon.html.textContent, 'ME');
+ h.get('device-initials').value = 'ds';
+ await h.get('device-initials-form').fire('submit');
+ assert.equal(deviceMarker.icon.html.textContent, 'DS');
+ assert.equal(h.get('device-initials-label').textContent, 'DS');
+ assert.equal(h.stored.get('sg-vehicle-device-initials-v1'), 'DS');
+ h.get('device-initials').value = '<x';
+ await h.get('device-initials-form').fire('submit');
+ assert.equal(deviceMarker.icon.html.textContent, 'DS');
+ assert.match(h.get('device-initials-status').textContent, /letters/);
  assert.equal(deviceMarker.icon.iconAnchor.join(','), '18,18');
  assert.equal(locate.getAttribute('aria-disabled'), null);
  await h.get('watch').fire('click');
