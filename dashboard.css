@@ -147,3 +147,15 @@
   background: #583d29;
   color: #ffe0ab;
 }
+
+.device-location-marker {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  border: 2px solid #a5f3dd;
+  border-radius: 50%;
+  background: #075b56;
+  color: #fff;
+  font: 800 13px/1 system-ui, sans-serif;
+  box-shadow: 0 0 0 2px #10304b, 0 2px 5px #0007;
+}

@@ -166,7 +166,12 @@ test('GPS controls, map retry and traffic retry use their existing services', as
  const h = harness();
  const calls = {locate: 0, watch: 0, redraw: 0, traffic: 0};
  const layer = () => new Proxy({redraw: () => calls.redraw++, getZoom: () => 11}, {get: (object, key) => object[key] ?? layer});
- h.context.L = {map: layer, tileLayer: layer, polyline: layer, layerGroup: layer, marker: layer, circle: layer, control: () => ({addTo(){}})};
+ let deviceMarker;
+ h.context.L = {
+  map: layer, tileLayer: layer, polyline: layer, layerGroup: layer, circle: layer, control: () => ({addTo(){}}),
+  divIcon: options => options,
+  marker: (point, options) => { deviceMarker = {point, ...options}; return layer(); },
+ };
  let locateSuccess;
  let locateError;
  h.context.navigator.geolocation = {
@@ -200,6 +205,10 @@ test('GPS controls, map retry and traffic retry use their existing services', as
  locateSuccess({timestamp: Date.now(), coords: {latitude: 1.35, longitude: 103.8, accuracy: 12}});
  assert.equal(locate.textContent, 'Locate again');
  assert.equal(locate.dataset.state, 'success');
+ assert.equal(deviceMarker.title, 'Your device position');
+ assert.equal(deviceMarker.icon.className, 'device-location-marker');
+ assert.match(deviceMarker.icon.html, />DS</);
+ assert.equal(deviceMarker.icon.iconAnchor.join(','), '18,18');
  assert.equal(locate.getAttribute('aria-disabled'), null);
  await h.get('watch').fire('click');
  await h.get('watch').fire('click');
