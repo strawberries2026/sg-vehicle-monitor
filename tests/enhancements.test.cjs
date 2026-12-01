@@ -122,13 +122,19 @@ test('Home shows current and stale snapshot ages and reports mixed feed failures
  assert.equal(get('home-gps').textContent, 'Waiting for signal');
  assert.equal(get('home-favourites').textContent, '1 saved');
  incidents.state = 'stale';
+ incidents.updatedAt = String(Date.now() - 1291.1 * 60_000);
  refresh();
  assert.equal(get('home-traffic').textContent, 'Delayed');
+ assert.equal(get('home-traffic-age').textContent, 'Incidents: 21 h 31 min ago');
  speeds.state = 'unavailable';
  delete speeds.updatedAt;
  refresh();
  assert.equal(get('home-traffic').textContent, 'Feed unavailable');
- assert.equal(get('home-traffic-age').textContent, 'Incidents and road speeds');
+ assert.equal(get('home-traffic-age').textContent, 'Road speeds unavailable · Incidents delayed');
+ incidents.state = 'unavailable';
+ delete incidents.updatedAt;
+ refresh();
+ assert.equal(get('home-traffic-age').textContent, 'Incidents and road speeds unavailable');
 });
 
 test('Map and lost phone links focus their destinations and select the right tab', () => {

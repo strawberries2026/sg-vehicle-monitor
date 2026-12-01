@@ -21,17 +21,39 @@
    return 0;
   }
  }
+ function snapshotAge(time) {
+  const minutes = Math.max(0, Math.floor((Date.now() - time) / 60000));
+  if (minutes === 0) return 'less than 1 min ago';
+  if (minutes < 60) return minutes + ' min ago';
+  const hours = Math.floor(minutes / 60);
+  const remainder = minutes % 60;
+  return hours + ' h' + (remainder ? ' ' + remainder + ' min' : '') + ' ago';
+ }
  function update() {
   text('home-gps', $('gps')?.textContent || 'Unavailable');
-  const feeds = ['incident-health', 'speed-health'].map(id => $(id).dataset);
-  const states = feeds.map(feed => feed.state);
-  const state = states.includes('unavailable') ? 'unavailable'
-   : states.includes('stale') ? 'stale' : states.every(value => value === 'current') ? 'current' : 'checking';
+  const feeds = [
+   {name: 'Incidents', ...$('incident-health').dataset},
+   {name: 'Road speeds', ...$('speed-health').dataset},
+  ];
+  const unavailable = feeds.filter(feed => feed.state === 'unavailable');
+  const delayed = feeds.filter(feed => feed.state === 'stale');
+  const current = feeds.every(feed => feed.state === 'current');
+  const state = unavailable.length ? 'unavailable' : delayed.length ? 'stale' : current ? 'current' : 'checking';
   $('home-traffic').dataset.state = state;
   text('home-traffic', {unavailable: 'Feed unavailable', stale: 'Delayed', current: 'Current snapshots', checking: 'Checking…'}[state]);
-  const times = feeds.map(feed => Number(feed.updatedAt));
-  const minutes = Math.max(0, Math.floor((Date.now() - Math.min(...times)) / 60000));
-  text('home-traffic-age', times.every(Number.isFinite) ? 'Oldest snapshot: ' + minutes + ' min ago' : 'Incidents and road speeds');
+
+  const ages = (delayed.length ? delayed : feeds)
+   .map(feed => Number(feed.updatedAt))
+   .filter(time => Number.isFinite(time) && time > 0);
+  let detail = 'Incidents and road speeds';
+  if (unavailable.length) {
+   detail = unavailable.length === 2 ? 'Incidents and road speeds unavailable' : unavailable[0].name + ' unavailable';
+   if (delayed.length) detail += ' · ' + delayed[0].name + ' delayed';
+  } else if (ages.length) {
+   const label = delayed.length === 1 ? delayed[0].name : 'Oldest snapshot';
+   detail = label + ': ' + snapshotAge(Math.min(...ages));
+  }
+  text('home-traffic-age', detail);
   text('home-favourites', count('sg-vehicle-favourite-cameras-v1') + ' saved');
   text('home-destinations', count('sg-vehicle-destinations-v1') + ' saved');
  }
