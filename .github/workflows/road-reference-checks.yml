@@ -1,0 +1,30 @@
+name: Road reference checks
+on:
+  pull_request:
+    paths:
+      - 'road-reference*'
+      - 'data/road-reference.json'
+      - 'index.html'
+      - 'app.js'
+      - 'sw.js'
+      - 'tests/**'
+      - '.github/workflows/road-reference-checks.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check JavaScript syntax
+        run: |
+          node --check app.js
+          node --check road-reference-core.js
+          node --check road-reference.js
+          node --check sw.js
+      - name: Verify existing features and road-reference behaviour
+        run: node --test tests/*.test.cjs

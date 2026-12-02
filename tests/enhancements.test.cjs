@@ -12,6 +12,9 @@ class Element {
  replaceChildren(...items){this.children=items;}
  setAttribute(key,value){this.attrs[key]=value;}
  getAttribute(key){return this.attrs[key] || null;}
+ before(){}
+ after(){}
+ insertAdjacentElement(){}
  focus(){}
 }
 function harness(storageFails=false){
