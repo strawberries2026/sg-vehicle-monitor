@@ -4,7 +4,7 @@ const snapshots = 'https://raw.githubusercontent.com/' + repository + '/main/dat
 const minute = 60_000;
 const staleAfter = 30 * minute;
 const cooldown = 20 * minute;
-const checkCron = '*/15 * * * *';
+const checkCrons = new Set(['*/15 * * * *', '0,15,30,45 * * * *', '0-59/15 * * * *']);
 
 async function getJson(fetcher, url, headers = {}) {
   const response = await fetcher(url, {
@@ -59,7 +59,11 @@ export async function checkTrafficBackup(env, {fetcher = fetch, now = Date.now()
 
 export default {
   async scheduled(controller, env) {
-    if (controller.cron !== checkCron) return;
+    const cron = typeof controller.cron === 'string' ? controller.cron.trim().replace(/\s+/g, ' ') : '';
+    if (!checkCrons.has(cron)) {
+      console.warn('Traffic backup: unexpected-cron');
+      return;
+    }
     const result = await checkTrafficBackup(env);
     console.log('Traffic backup:', result);
   },

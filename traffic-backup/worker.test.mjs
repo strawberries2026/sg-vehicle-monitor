@@ -25,7 +25,20 @@ test('disabled backup makes no network requests', async () => {
   const f = fixture();
   assert.equal(await checkTrafficBackup({}, f), 'disabled');
   assert.equal(f.calls.length, 0);
-  await worker.scheduled({cron: '0 0 * * *'}, active);
+});
+
+test('scheduled handler checks equivalent quarter-hour triggers and logs unexpected schedules', async t => {
+  const log = t.mock.method(console, 'log', () => {});
+  const warn = t.mock.method(console, 'warn', () => {});
+  const fetcher = t.mock.method(globalThis, 'fetch', async () => {
+    throw new Error('Unexpected request');
+  });
+  const accepted = ['*/15 * * * *', '0,15,30,45 * * * *', '0-59/15  * * * *'];
+  for (const cron of accepted) await worker.scheduled({cron}, {});
+  assert.deepEqual(log.mock.calls.map(call => call.arguments), accepted.map(() => ['Traffic backup:', 'disabled']));
+  await worker.scheduled({cron: '*/30 * * * *'}, active);
+  assert.deepEqual(warn.mock.calls.map(call => call.arguments), [['Traffic backup: unexpected-cron']]);
+  assert.equal(fetcher.mock.callCount(), 0);
 });
 
 test('either snapshot may trigger a refresh and exactly 30 minutes is fresh', async () => {
