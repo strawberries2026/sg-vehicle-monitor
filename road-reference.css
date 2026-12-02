@@ -10,3 +10,5 @@
 .road-popup .leaflet-popup-content a{color:#0e7490;display:inline-flex;align-items:center;min-height:44px}
 #map .road-popup .leaflet-popup-close-button{width:44px;height:44px;font-size:24px;line-height:44px;color:#102035;z-index:1}
 #map.road-popup-open .leaflet-control-container,#map.road-popup-open .leaflet-tooltip-pane{visibility:hidden}
+
+.road-approach-alert{position:fixed;z-index:1100;top:calc(8px + env(safe-area-inset-top));left:12px;right:12px;max-width:600px;margin:auto;background:#153e43;color:#f1fffc;border:2px solid #6ee7cf;border-radius:12px;padding:14px;box-shadow:0 6px 24px #0008;max-height:38vh;overflow:auto;font-size:1rem;box-sizing:border-box}.road-approach-alert p{overflow-wrap:anywhere;margin:8px 0;line-height:1.4}.road-approach-alert small{color:#d2e9e3;font-size:.875rem}.road-approach-alert button{margin-top:8px;min-height:44px}#road-sound,#road-sound-test{min-height:44px}

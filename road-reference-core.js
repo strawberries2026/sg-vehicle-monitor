@@ -29,6 +29,29 @@
       .filter(result => result.distance <= radius)
       .sort((a, b) => a.distance - b.distance);
   }
+  // One alert per point until it is left by a margin and five minutes have passed.
+  // A shared gap prevents dense clusters from producing a stream of beeps.
+  function createApproachTracker() {
+    const seen = new Map();
+    let lastAlert = -Infinity;
+    return {
+      next(items, position, radius, now = Date.now()) {
+        if (!freshPosition(position, now) || ![200, 500, 1000].includes(radius)) return [];
+        for (const item of items) {
+          const entry = seen.get(item.id);
+          if (entry && distanceMeters(position, item) > radius + Math.max(100, radius * 0.25)) entry.left = true;
+        }
+        const candidates = nearbyItems(items, position, radius, now).filter(({item}) => {
+          const previous = seen.get(item.id);
+          return !previous || (previous.left && now - previous.at >= 300000);
+        });
+        if (!candidates.length || now - lastAlert < 10000) return [];
+        for (const {item} of candidates) seen.set(item.id, {at: now, left: false});
+        lastAlert = now;
+        return candidates;
+      }
+    };
+  }
   function minutes(time) {
     if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(time || '')) return NaN;
     const [hours, mins] = time.split(':').map(Number);
@@ -57,5 +80,5 @@
     const get = type => parts.find(part => part.type === type).value;
     return {date: get('year') + '-' + get('month') + '-' + get('day'), time: get('hour') + ':' + get('minute')};
   }
-  return {validPoint, freshPosition, distanceMeters, nearbyItems, rateFor, singaporeDateTime};
+  return {validPoint, freshPosition, distanceMeters, nearbyItems, createApproachTracker, rateFor, singaporeDateTime};
 });

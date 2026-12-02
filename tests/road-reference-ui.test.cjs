@@ -10,10 +10,11 @@ class Element {
   addEventListener(name, fn) { this.events[name] = fn; }
   append(...children) { this.children.push(...children); }
   replaceChildren(...children) { this.children = children; }
+  setAttribute(name, value) { this[name] = value; }
   focus() {}
   scrollIntoView() {}
 }
-function harness(fail = false, withMap = false) {
+function harness(fail = false, withMap = false, Audio = null) {
   const nodes = new Map();
   const get = id => { if (!nodes.has(id)) nodes.set(id, new Element()); return nodes.get(id); };
   const events = {};
@@ -24,6 +25,7 @@ function harness(fail = false, withMap = false) {
   get('road-radius').value = '500';
   get('erp-vehicle').value = 'car';
   const window = {SGRoadReference: core, addEventListener(name, fn) { events[name] = fn; }};
+  if (Audio) window.AudioContext = Audio;
   const mapMarkers = [];
   const classes = new Set();
   if (withMap) {
@@ -44,7 +46,7 @@ function harness(fail = false, withMap = false) {
   const requests = [];
   let shouldFail = fail;
   const context = {document, window, L, location: {}, console, Date, AbortController, setInterval() {},
-    setTimeout, clearTimeout, fetch: async url => {
+    setTimeout(fn, ms) { return ms === 15000 ? 0 : setTimeout(fn, ms); }, clearTimeout, fetch: async url => {
       requests.push(url);
       if (shouldFail) throw Error('offline');
       return {ok: true, json: async () => data};
@@ -123,4 +125,70 @@ test('phone map popups keep type first, bound their size and restore controls on
     marker.events.popupclose();
     assert.equal(h.classes.has('road-popup-open'), false);
   }
+});
+
+
+test('approach banner needs reminders and fresh GPS; hidden view and stop clear it', async () => {
+  const h = harness();
+  await flush();
+  h.get('road-approach-alert').hidden = true;
+  const point = {...data.cameras[0],accuracy:20,at:Date.now()};
+  h.events['sg-gps-update']({detail:point});
+  assert.equal(h.get('road-approach-alert').hidden,true);
+  h.get('road-reminders').checked = true;
+  h.events['sg-gps-update']({detail:point});
+  assert.equal(h.get('road-approach-alert').hidden,false);
+  assert.match(h.get('road-approach-text').textContent,/nearby.*approximately/);
+  h.document.hidden = true;
+  h.events.visibilitychange();
+  assert.equal(h.get('road-approach-alert').hidden,true);
+  h.events['sg-gps-update']({detail:{...point,at:Date.now()}});
+  assert.equal(h.get('road-approach-alert').hidden,true);
+  h.document.hidden = false;
+  h.events.visibilitychange();
+  assert.match(h.get('road-reminder-status').textContent,/Waiting/);
+  h.events['sg-gps-state']({detail:{state:'stopped'}});
+  assert.equal(h.get('road-approach-alert').hidden,true);
+});
+
+test('sound is gesture-only, can test and mute, and does not beep for repeated GPS', async () => {
+  let created=0,beeps=0;
+  class Audio {
+    constructor() {created++;this.state='suspended';this.currentTime=0;}
+    async resume() {this.state='running';}
+    createOscillator() {return {frequency:{},connect(){},disconnect(){},start(){beeps++;},stop(){}};}
+    createGain() {return {gain:{setValueAtTime(){},linearRampToValueAtTime(){}},connect(){},disconnect(){}};}
+  }
+  const h=harness(false,false,Audio);
+  await flush();
+  assert.equal(created,0);
+  await h.get('road-sound').events.click();
+  assert.equal(created,1);
+  assert.equal(beeps,2);
+  h.get('road-reminders').checked=true;
+  const detail={...data.cameras[0],accuracy:20,at:Date.now()};
+  h.events['sg-gps-update']({detail});
+  assert.equal(beeps,4);
+  h.events['sg-gps-update']({detail});
+  assert.equal(beeps,4);
+  await h.get('road-sound-test').events.click();
+  assert.equal(beeps,6);
+  await h.get('road-sound').events.click();
+  assert.equal(h.get('road-sound-test').disabled,true);
+  await h.get('road-sound-test').events.click();
+  assert.equal(beeps,6);
+});
+
+test('unsupported or blocked audio leaves visual alerts available and retry enabled', async () => {
+  const unsupported=harness();
+  await flush();
+  await unsupported.get('road-sound').events.click();
+  assert.match(unsupported.get('road-sound-status').textContent,/unsupported/);
+  class Blocked {async resume(){throw Error('blocked');}}
+  const blocked=harness(false,false,Blocked);
+  await flush();
+  await blocked.get('road-sound').events.click();
+  assert.match(blocked.get('road-sound-status').textContent,/could not start/);
+  assert.equal(blocked.get('road-sound').disabled,false);
+  assert.equal(blocked.get('road-sound-test').disabled,true);
 });

@@ -6,6 +6,58 @@
   const $ = id => document.getElementById(id);
   const kinds = {fixed: 'Fixed speed camera', mobile: 'Published mobile camera site',
     average: 'Average-speed camera point', laser: 'Published laser-camera site', erp: 'ERP gantry'};
+  const approachTracker = core.createApproachTracker();
+  let audio = null;
+  let soundEnabled = false;
+  let bannerTimer = null;
+  const tones = new Set();
+  function hideApproach() {
+    clearTimeout(bannerTimer);
+    $('road-approach-alert').hidden = true;
+  }
+  function stopTones() {
+    for (const tone of tones) { try { tone.stop(); } catch {} }
+    tones.clear();
+  }
+  function muteSound(message = 'Sound is off. Visual alerts remain available.') {
+    soundEnabled = false;
+    stopTones();
+    $('road-sound').textContent = 'Enable sound & test beep';
+    $('road-sound').setAttribute('aria-pressed', 'false');
+    $('road-sound-test').disabled = true;
+    text('road-sound-status', message);
+  }
+  function beep() {
+    if (!soundEnabled || document.hidden || audio?.state !== 'running') return false;
+    try {
+      const start = audio.currentTime;
+      for (const [offset, frequency] of [[0, 880], [0.2, 1040]]) {
+        const oscillator = audio.createOscillator();
+        const volume = audio.createGain();
+        oscillator.frequency.value = frequency;
+        volume.gain.setValueAtTime(0, start + offset);
+        volume.gain.linearRampToValueAtTime(0.08, start + offset + 0.02);
+        volume.gain.linearRampToValueAtTime(0, start + offset + 0.15);
+        oscillator.connect(volume);
+        volume.connect(audio.destination);
+        tones.add(oscillator);
+        oscillator.onended = () => { tones.delete(oscillator); oscillator.disconnect(); volume.disconnect(); };
+        oscillator.start(start + offset);
+        oscillator.stop(start + offset + 0.16);
+      }
+      return true;
+    } catch { muteSound('Sound unavailable. Visual alerts remain available.'); return false; }
+  }
+  function showApproach(results) {
+    text('road-approach-text', results.slice(0, 3).map(({item, distance}) =>
+      (item.kind === 'erp' ? 'ERP gantry nearby' : kinds[item.kind] + ' nearby') +
+      ' · approximately ' + Math.round(distance / 10) * 10 + ' m · ' + item.name).join(' / ') +
+      (results.length > 3 ? ' · ' + (results.length - 3) + ' more published points nearby.' : ''));
+    $('road-approach-alert').hidden = false;
+    clearTimeout(bannerTimer);
+    bannerTimer = setTimeout(hideApproach, 15000);
+    if (soundEnabled && !beep()) text('road-sound-status', 'Sound paused or unavailable. Tap Test beep to resume. Visual alerts remain available.');
+  }
   let data = null;
   let position = null;
   let visibleLimit = 20;
@@ -151,9 +203,10 @@
       ' · checked ' + data.checked + (current > data.rates.effective_until ? ' · EXPIRED: check the latest LTA table.' : ''));
   }
   function renderReminders() {
-    if (!$('road-reminders').checked) { text('road-reminder-status', 'Nearby reminders are off.'); return; }
-    if (document.hidden) { text('road-reminder-status', 'Nearby reminders paused while the app is hidden.'); return; }
+    if (!$('road-reminders').checked) { hideApproach(); stopTones(); text('road-reminder-status', 'Nearby reminders are off.'); return; }
+    if (document.hidden) { hideApproach(); stopTones(); text('road-reminder-status', 'Nearby reminders paused while the app is hidden.'); return; }
     if (!data || !core.freshPosition(position)) {
+      hideApproach(); stopTones();
       text('road-reminder-status', 'Waiting for a recent reliable phone position. Use Locate me or Start GPS.');
       return;
     }
@@ -216,7 +269,37 @@
   for (const id of ['road-kind', 'road-sort']) $(id).addEventListener('change', changedFilters);
   $('road-search').addEventListener('input', changedFilters);
   for (const id of ['road-layer-speed', 'road-layer-erp']) $(id).addEventListener('change', renderMap);
-  for (const id of ['road-reminders', 'road-radius']) $(id).addEventListener('change', renderReminders);
+  for (const id of ['road-reminders', 'road-radius']) $(id).addEventListener('change', () => {
+    hideApproach();
+    renderReminders();
+  });
+  $('road-approach-dismiss').addEventListener('click', hideApproach);
+  $('road-sound').addEventListener('click', async () => {
+    if (soundEnabled) { muteSound(); return; }
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (!Audio) { muteSound('Sound is unsupported in this browser. Visual alerts remain available.'); return; }
+    $('road-sound').disabled = true;
+    try {
+      audio ||= new Audio();
+      await audio.resume();
+      if (document.hidden || audio.state !== 'running') throw Error('Sound paused');
+      soundEnabled = true;
+      $('road-sound').textContent = 'Mute sound';
+      $('road-sound').setAttribute('aria-pressed', 'true');
+      $('road-sound-test').disabled = false;
+      text('road-sound-status', 'Sound enabled for this session. A test beep was requested; check your phone media volume.');
+      beep();
+    } catch { muteSound('Sound could not start. Tap Enable sound to retry. Visual alerts remain available.'); }
+    finally { $('road-sound').disabled = false; }
+  });
+  $('road-sound-test').addEventListener('click', async () => {
+    if (!soundEnabled) return;
+    try {
+      await audio.resume();
+      if (!beep()) throw Error('Sound paused');
+      text('road-sound-status', 'Test beep requested. Check your phone media volume.');
+    } catch { muteSound('Sound could not resume. Tap Enable sound to retry. Visual alerts remain available.'); }
+  });
   for (const id of ['erp-group', 'erp-vehicle', 'erp-date', 'erp-time', 'erp-holiday', 'erp-eve']) {
     $(id).addEventListener('change', renderRate);
   }
@@ -233,9 +316,13 @@
     $('locate').focus({preventScroll: true});
   });
   window.addEventListener('sg-gps-update', event => {
-    if (!core.freshPosition(event.detail)) return;
+    if (document.hidden || !core.freshPosition(event.detail)) return;
     position = {...event.detail};
     renderReminders();
+    if ($('road-reminders').checked && !document.hidden && data) {
+      const alerts = approachTracker.next(items(), position, Number($('road-radius').value));
+      if (alerts.length) showApproach(alerts);
+    }
     if ($('road-sort').value === 'nearby') renderDirectory();
   });
   window.addEventListener('sg-gps-state', () => {
@@ -243,7 +330,13 @@
     renderReminders();
     renderDirectory();
   });
-  document.addEventListener('visibilitychange', renderReminders);
+  document.addEventListener('visibilitychange', () => {
+    position = null;
+    hideApproach();
+    stopTones();
+    renderReminders();
+  });
+  window.addEventListener('pagehide', () => { position = null; hideApproach(); stopTones(); });
   setInterval(() => {
     if (position && !core.freshPosition(position)) {
       position = null;
