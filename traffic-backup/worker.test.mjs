@@ -52,6 +52,8 @@ test('either snapshot may trigger a refresh and exactly 30 minutes is fresh', as
     const dispatch = f.calls.filter(call => call.options.method === 'POST');
     assert.equal(dispatch.length, 1);
     assert.equal(JSON.parse(dispatch[0].options.body).ref, 'main');
+    assert.equal(dispatch[0].options.headers['User-Agent'], 'sg-vehicle-traffic-backup');
+    assert.equal(f.calls[2].options.headers['User-Agent'], 'sg-vehicle-traffic-backup');
     assert.equal(dispatch[0].options.headers.Authorization, 'Bearer synthetic-test-token');
     assert.equal(f.calls[0].options.headers.Authorization, undefined);
   }
@@ -100,4 +102,16 @@ test('redirect responses fail closed for snapshot reads and workflow dispatch', 
   await assert.rejects(checkTrafficBackup(active, f), /dispatch failed \(HTTP 307\)/);
   assert.equal(f.calls.filter(call => call.options.method === 'POST').length, 1);
   assert.ok(f.calls.every(call => call.options.redirect === 'manual'));
+});
+
+test('GitHub workflow history errors explain a 403 without logging its response body', async () => {
+  const f = fixture();
+  const fetcher = async (url, options) => {
+    if (!url.includes('/runs?')) return f.fetcher(url, options);
+    return {ok: false, status: 403, json: async () => ({message: 'Resource not accessible by personal access token. synthetic-private-detail'})};
+  };
+  await assert.rejects(checkTrafficBackup(active, {now, fetcher}), {
+    message: 'GitHub workflow history unavailable (HTTP 403) · token access denied',
+  });
+  assert.equal(f.calls.length, 2);
 });

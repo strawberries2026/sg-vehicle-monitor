@@ -12,7 +12,19 @@ async function getJson(fetcher, url, headers = {}) {
     redirect: 'manual',
     signal: AbortSignal.timeout(8_000),
   });
-  if (!response.ok) throw new Error('Request unavailable (HTTP ' + response.status + ')');
+  if (!response.ok) {
+    const endpoint = headers.Authorization ? 'GitHub workflow history' : 'Traffic snapshot';
+    let reason = '';
+    if (headers.Authorization && (response.status === 403 || response.status === 429)) {
+      const {message} = (await response.json().catch(() => null)) ?? {};
+      if (typeof message === 'string') {
+        if (/rate limit/i.test(message)) reason = ' · rate limited';
+        else if (/user.agent/i.test(message)) reason = ' · user agent rejected';
+        else if (/resource not accessible/i.test(message)) reason = ' · token access denied';
+      }
+    }
+    throw new Error(endpoint + ' unavailable (HTTP ' + response.status + ')' + reason);
+  }
   return response.json();
 }
 
@@ -37,6 +49,7 @@ export async function checkTrafficBackup(env, {fetcher = fetch, now = Date.now()
 
   const headers = {
     Accept: 'application/vnd.github+json',
+    'User-Agent': 'sg-vehicle-traffic-backup',
     Authorization: 'Bearer ' + token,
     'X-GitHub-Api-Version': '2022-11-28',
   };
