@@ -88,3 +88,16 @@ test('dispatch errors are surfaced without reposting or leaking credentials', as
   await assert.rejects(checkTrafficBackup(active, f), /dispatch failed \(HTTP 403\)/);
   assert.equal(f.calls.filter(call => call.options.method === 'POST').length, 1);
 });
+
+test('redirect responses fail closed for snapshot reads and workflow dispatch', async () => {
+  const redirectedRead = async (_url, options) => {
+    assert.equal(options.redirect, 'manual');
+    return {ok: false, status: 302};
+  };
+  await assert.rejects(checkTrafficBackup(active, {now, fetcher: redirectedRead}), /HTTP 302/);
+
+  const f = fixture({dispatchStatus: 307});
+  await assert.rejects(checkTrafficBackup(active, f), /dispatch failed \(HTTP 307\)/);
+  assert.equal(f.calls.filter(call => call.options.method === 'POST').length, 1);
+  assert.ok(f.calls.every(call => call.options.redirect === 'manual'));
+});

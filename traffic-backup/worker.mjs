@@ -9,7 +9,7 @@ const checkCrons = new Set(['*/15 * * * *', '0,15,30,45 * * * *', '0-59/15 * * *
 async function getJson(fetcher, url, headers = {}) {
   const response = await fetcher(url, {
     headers,
-    redirect: 'error',
+    redirect: 'manual',
     signal: AbortSignal.timeout(8_000),
   });
   if (!response.ok) throw new Error('Request unavailable (HTTP ' + response.status + ')');
@@ -50,7 +50,7 @@ export async function checkTrafficBackup(env, {fetcher = fetch, now = Date.now()
     method: 'POST',
     headers: {...headers, 'Content-Type': 'application/json'},
     body: JSON.stringify({ref: 'main'}),
-    redirect: 'error',
+    redirect: 'manual',
     signal: AbortSignal.timeout(8_000),
   });
   if (!response.ok) throw new Error('Workflow dispatch failed (HTTP ' + response.status + ')');
