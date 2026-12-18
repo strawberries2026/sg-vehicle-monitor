@@ -4,6 +4,7 @@ const snapshots = 'https://raw.githubusercontent.com/' + repository + '/main/dat
 const minute = 60_000;
 const staleAfter = 30 * minute;
 const cooldown = 20 * minute;
+const queueWarningAfter = 30 * minute;
 const checkCrons = new Set(['*/15 * * * *', '0,15,30,45 * * * *', '0-59/15 * * * *']);
 
 async function getJson(fetcher, url, headers = {}) {
@@ -55,6 +56,10 @@ export async function checkTrafficBackup(env, {fetcher = fetch, now = Date.now()
   };
   const listing = await getJson(fetcher, workflow + '/runs?branch=main&per_page=20', headers);
   if (!Array.isArray(listing?.workflow_runs)) return 'invalid-run-history';
+  const queuedTooLong = listing.workflow_runs.some(run =>
+    run?.status === 'queued' && validTimestamp(run.created_at, now)
+    && now - Date.parse(run.created_at) >= queueWarningAfter);
+  if (queuedTooLong) return 'refresh-queue-delayed';
   if (listing.workflow_runs.some(run => run?.status !== 'completed')) return 'refresh-active';
   if (listing.workflow_runs.some(run => !validTimestamp(run?.updated_at, now))) return 'invalid-run-history';
   if (listing.workflow_runs.some(run => now - Date.parse(run.updated_at) < cooldown)) return 'recent-refresh';
@@ -78,6 +83,10 @@ export default {
       return;
     }
     const result = await checkTrafficBackup(env);
+    if (result === 'refresh-queue-delayed') {
+      console.warn('Traffic backup:', result);
+      return;
+    }
     console.log('Traffic backup:', result);
   },
 };

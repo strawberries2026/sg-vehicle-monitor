@@ -115,3 +115,15 @@ test('GitHub workflow history errors explain a 403 without logging its response 
   });
   assert.equal(f.calls.length, 2);
 });
+
+test('a refresh queued for at least 30 minutes is reported without dispatching a duplicate', async () => {
+  for (const [age, outcome] of [[29, 'refresh-active'], [30, 'refresh-queue-delayed']]) {
+    const f = fixture({runs: [{status: 'queued', created_at: ago(age)}]});
+    assert.equal(await checkTrafficBackup(active, f), outcome);
+    assert.equal(f.calls.length, 3);
+    assert.ok(f.calls.every(call => call.options.method !== 'POST'));
+  }
+  const f = fixture({runs: [{status: 'queued', created_at: 'invalid'}]});
+  assert.equal(await checkTrafficBackup(active, f), 'refresh-active');
+  assert.equal(f.calls.length, 3);
+});
