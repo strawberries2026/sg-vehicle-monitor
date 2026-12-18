@@ -1,0 +1,11 @@
+name = "sg-vehicle-traffic-backup"
+main = "worker.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = false
+preview_urls = false
+
+[vars]
+ENABLE_TRAFFIC_BACKUP = "false"
+
+[triggers]
+crons = []
